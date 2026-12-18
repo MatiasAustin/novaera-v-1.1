@@ -1,32 +1,10 @@
 import type { Metadata } from "next";
-import { Marcellus, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import { ThemeProvider } from "@/components/ThemeContext";
 import { SiteContentProvider } from "@/components/SiteContentContext";
 import { readSiteContent } from "@/lib/site-content-server";
-
-const marcellus = Marcellus({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-marcellus",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://novaera.sg";
 
@@ -41,10 +19,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description: content.description,
     applicationName: content.brandName,
     icons: {
-      icon: [{ url: content.assets.favicon || "/favicon.ico", sizes: "any" }],
+      icon: [
+        {
+          url: content.assets.favicon || "/brand/favicon-dark.png",
+          type: "image/png",
+        },
+      ],
       apple: [
         {
-          url: content.assets.appleTouchIcon || "/apple-touch-icon.png",
+          url: content.assets.appleTouchIcon || "/brand/favicon-dark.png",
           sizes: "180x180",
         },
       ],
@@ -78,12 +61,19 @@ export default async function RootLayout({
   const initialContent = await readSiteContent();
 
   return (
-    <html
-      lang="en"
-      data-nv-theme="light"
-      className={`${marcellus.variable} ${jakarta.variable} ${jetbrains.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" data-nv-theme="light" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Marcellus&family=Mona+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="antialiased min-h-screen flex flex-col">
         <ThemeProvider>
           <SiteContentProvider initialContent={initialContent}>

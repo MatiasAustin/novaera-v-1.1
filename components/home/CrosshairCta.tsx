@@ -53,9 +53,9 @@ export const CrosshairCta: React.FC = () => {
       ctx.clearRect(0, 0, w, h);
 
       const isDark = theme === "dark";
-      const lineColor = isDark ? "rgba(255,255,255,0.1)" : "rgba(5,6,8,0.09)";
-      const dotBase = isDark ? "rgba(255,255,255,0.12)" : "rgba(5,6,8,0.1)";
-      const accent = isDark ? "#FF7A66" : "#F26A55";
+      const lineColor = isDark ? "rgba(255,255,255,0.1)" : "rgba(27,25,25,0.09)";
+      const dotBase = isDark ? "rgba(255,255,255,0.12)" : "rgba(27,25,25,0.1)";
+      const accent = isDark ? "#6B60CC" : "#3930B8";
 
       const step = 30;
       const radius = 220;

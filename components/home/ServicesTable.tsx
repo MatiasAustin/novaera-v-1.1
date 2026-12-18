@@ -50,7 +50,7 @@ export const ServicesTable: React.FC = () => {
           const r = 6 + (i / 64) * 60;
           const x = Math.round((cx + Math.cos(a) * r) / 4) * 4;
           const y = Math.round((cy + Math.sin(a) * r) / 4) * 4;
-          ctx.fillStyle = i % 3 === 0 ? "#F26A55" : "#FFFFFF";
+          ctx.fillStyle = i % 3 === 0 ? "#6B60CC" : "#FFFFFF";
           ctx.fillRect(x, y, 4, 4);
         }
       } else if (hovered === "grid") {
@@ -61,7 +61,7 @@ export const ServicesTable: React.FC = () => {
             const d = Math.hypot(gx - cx, gy - cy);
             const wave = Math.sin(d * 0.08 - t * 2.5);
             if (wave > -0.1) {
-              ctx.fillStyle = wave > 0.55 ? "#F26A55" : "#FFFFFF";
+              ctx.fillStyle = wave > 0.55 ? "#6B60CC" : "#FFFFFF";
               const s = wave > 0.55 ? 6 : 3;
               ctx.fillRect(gx - s / 2, gy - s / 2, s, s);
             }
@@ -73,7 +73,7 @@ export const ServicesTable: React.FC = () => {
           const x = 14 + i * 9.5;
           const h = 18 + (Math.sin(t * 2.2 + i * 0.55) * 0.5 + 0.5) * 90;
           const y = size - 18 - h;
-          ctx.fillStyle = i >= 10 ? "#F26A55" : "#FFFFFF";
+          ctx.fillStyle = i >= 10 ? "#6B60CC" : "#FFFFFF";
           ctx.fillRect(x, y, 5, h);
         }
       }

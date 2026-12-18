@@ -64,22 +64,99 @@ const PILLAR_ARTIFACTS: PillarArtifact[] = [
 ];
 
 /**
- * Helper to create a sculpted teardrop ray matching Novaera's signature 6-ray starburst mark.
+ * Generates a high-resolution procedural spherical texture matching the official NEW NOVAERA logo:
+ * - Matte mineral-grained sphere (#1B1919 dark mineral in light mode; #FAF9EE warm cream in dark mode)
+ * - Sweeping diagonal S-curve tricolor wave ribbons (#C36365 Terracotta Rose, #6B60CC Periwinkle Violet, #3930B8 Royal Indigo, #CC5F61 Coral Rose)
+ *   separated by crisp architectural hairline gaps.
  */
-function createStarburstRayGeometry(length: number, width: number, depth: number) {
+function createNovaeraPlanetTexture(isDark: boolean): THREE.CanvasTexture {
+  const w = 2048;
+  const h = 1024;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+
+  // Base mineral sphere fill
+  const baseColor = isDark ? "#F9F8EC" : "#1B1919";
+  const gapColor = isDark ? "#1B1919" : "#FFFFFF";
+  ctx.fillStyle = baseColor;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle organic stone/mineral grain matching the Figma planet texture
+  const grainCount = 42000;
+  for (let i = 0; i < grainCount; i++) {
+    const gx = Math.random() * w;
+    const gy = Math.random() * h;
+    const r = 1 + Math.random() * 2.2;
+    ctx.fillStyle = isDark
+      ? `rgba(210, 204, 180, ${0.06 + Math.random() * 0.08})`
+      : `rgba(74, 72, 56, ${0.08 + Math.random() * 0.14})`;
+    ctx.fillRect(gx, gy, r, r);
+  }
+
+  // Draw the signature flowing tricolor wave bands across the upper-right hemisphere
+  const drawWaveBand = (offsetY: number, bandWidth: number, color: string) => {
+    ctx.save();
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 16) {
+      const u = x / w;
+      const wave =
+        offsetY +
+        Math.sin(u * Math.PI * 2 + 0.6) * 115 +
+        Math.cos(u * Math.PI * 4 - 0.5) * 34;
+      if (x === 0) ctx.moveTo(x, wave);
+      else ctx.lineTo(x, wave);
+    }
+    ctx.lineWidth = bandWidth;
+    ctx.strokeStyle = color;
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  // White/dark crisp separator borders + official Figma hex ribbons
+  drawWaveBand(385, 86, gapColor);
+  drawWaveBand(385, 62, "#C36365"); // Terracotta Rose
+
+  drawWaveBand(295, 82, gapColor);
+  drawWaveBand(295, 58, "#6B60CC"); // Periwinkle Violet
+
+  drawWaveBand(208, 82, gapColor);
+  drawWaveBand(208, 58, "#3930B8"); // Royal Indigo
+
+  drawWaveBand(126, 72, gapColor);
+  drawWaveBand(126, 48, "#CC5F61"); // Coral Rose
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
+/**
+ * Creates a crisp 3D extruded 4-point star matching Star 1 in the official new Novaera logo.
+ */
+function createFourPointStarGeometry(outerR = 0.42, innerR = 0.11, depth = 0.1) {
   const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.lineTo(-width * 0.45, length * 0.78);
-  shape.absarc(0, length * 0.78, width * 0.45, Math.PI, 0, true);
-  shape.lineTo(0, 0);
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = (i * Math.PI) / 4;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.quadraticCurveTo(0, 0, x, y);
+  }
+  shape.closePath();
 
   const geo = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
-    bevelThickness: 0.08,
-    bevelSize: 0.06,
-    bevelSegments: 4,
-    curveSegments: 20,
+    bevelThickness: 0.03,
+    bevelSize: 0.02,
+    bevelSegments: 3,
   });
   geo.translate(0, 0, -depth / 2);
   return geo;
@@ -95,8 +172,8 @@ export const NovaeraWorld3D: React.FC = () => {
   const [hoveredName, setHoveredName] = useState<string | null>(null);
 
   const controlsRef = useRef({
-    targetRotY: 0.45,
-    targetRotX: 0.18,
+    targetRotY: -0.45,
+    targetRotX: 0.16,
     zoom: 7.4,
     wireframe: false,
   });
@@ -111,7 +188,7 @@ export const NovaeraWorld3D: React.FC = () => {
 
     const scene = new THREE.Scene();
     const isDark = theme === "dark";
-    scene.background = new THREE.Color(isDark ? 0x050608 : 0xf2f2f4);
+    scene.background = new THREE.Color(isDark ? 0x111010 : 0xf3f2f0);
 
     const camera = new THREE.PerspectiveCamera(
       42,
@@ -119,146 +196,148 @@ export const NovaeraWorld3D: React.FC = () => {
       0.1,
       100
     );
-    camera.position.set(0, 0.4, controlsRef.current.zoom);
+    camera.position.set(0, 0.35, controlsRef.current.zoom);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.12;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
     // Studio Lighting Rig
-    const ambient = new THREE.AmbientLight(0xffffff, isDark ? 0.65 : 1.05);
+    const ambient = new THREE.AmbientLight(0xffffff, isDark ? 0.78 : 1.15);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5f0, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
     keyLight.position.set(6, 8, 7);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf26a55, 1.8);
-    rimLight.position.set(-7, -4, -5);
-    scene.add(rimLight);
+    const indigoRim = new THREE.DirectionalLight(0x3930b8, 1.6);
+    indigoRim.position.set(-7, 4, -5);
+    scene.add(indigoRim);
 
-    const fillLight = new THREE.PointLight(0xffffff, 1.2, 24);
-    fillLight.position.set(0, -5, 5);
-    scene.add(fillLight);
+    const roseFill = new THREE.PointLight(0xcc5f61, 1.35, 22);
+    roseFill.position.set(5, -4, 5);
+    scene.add(roseFill);
 
     // Master sculptural group
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // Materials
-    const coralMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf26a55,
-      roughness: 0.22,
-      metalness: 0.18,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.12,
+    const allToggleMats: THREE.Material[] = [];
+
+    // 1. CENTERPIECE: Official NEW NOVAERA Orbital Planet Sphere
+    const planetTexture = createNovaeraPlanetTexture(isDark);
+    const planetMat = new THREE.MeshPhysicalMaterial({
+      map: planetTexture,
+      roughness: 0.48,
+      metalness: 0.12,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.25,
     });
+    allToggleMats.push(planetMat);
 
-    const obsidianMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0xe5e7eb : 0x141518,
-      roughness: 0.28,
-      metalness: 0.72,
-    });
-
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0x52525b : 0x9ca3af,
-      roughness: 0.35,
-      metalness: 0.85,
-    });
-
-    const allToggleMats: THREE.Material[] = [coralMat, obsidianMat, ringMat];
-
-    // 1. Centerpiece: Sculptural 3D Novaera 6-Ray Starburst Mark
-    const starburstGroup = new THREE.Group();
-    rootGroup.add(starburstGroup);
-
-    // 2 signature diagonal Coral rays (top-left & bottom-right, larger)
-    const diagGeo = createStarburstRayGeometry(2.15, 0.54, 0.34);
-    const diagAngles = [Math.PI * 0.26, Math.PI * 1.26];
-    diagAngles.forEach((angle) => {
-      const mesh = new THREE.Mesh(diagGeo, coralMat);
-      mesh.rotation.z = angle;
-      starburstGroup.add(mesh);
-    });
-
-    // 4 orthogonal Obsidian/Brushed rays (top, bottom, left, right)
-    const orthoGeo = createStarburstRayGeometry(1.52, 0.34, 0.28);
-    const orthoAngles = [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5];
-    orthoAngles.forEach((angle) => {
-      const mesh = new THREE.Mesh(orthoGeo, obsidianMat);
-      mesh.rotation.z = angle;
-      starburstGroup.add(mesh);
-    });
-
-    // Precision central axle core
-    const hub = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.22, 0.22, 0.56, 32),
-      obsidianMat
+    const planet = new THREE.Mesh(
+      new THREE.SphereGeometry(1.48, 64, 64),
+      planetMat
     );
-    hub.rotation.x = Math.PI / 2;
-    starburstGroup.add(hub);
+    planet.rotation.z = -0.22;
+    rootGroup.add(planet);
 
-    // 2. Architectural Gyroscopic Orbit Rings
-    const outerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.85, 0.018, 16, 120),
+    // 2. Signature Diagonal Sweeping Orbital Ring (matches the new Novaera logo ring)
+    const ringMat = new THREE.MeshPhysicalMaterial({
+      color: isDark ? 0xffffff : 0x1b1919,
+      roughness: 0.22,
+      metalness: 0.55,
+      clearcoat: 0.7,
+    });
+    allToggleMats.push(ringMat);
+
+    const orbitRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.22, 0.11, 24, 140),
       ringMat
     );
-    outerRing.rotation.x = Math.PI * 0.36;
-    outerRing.rotation.y = Math.PI * 0.14;
-    rootGroup.add(outerRing);
+    orbitRing.scale.set(1.0, 1.18, 0.45);
+    orbitRing.rotation.x = Math.PI * 0.32;
+    orbitRing.rotation.y = -Math.PI * 0.28;
+    orbitRing.rotation.z = Math.PI * 0.14;
+    rootGroup.add(orbitRing);
 
-    const innerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.35, 0.012, 16, 100),
-      coralMat
+    // Secondary fine architectural meridian ring in Royal Indigo / Periwinkle
+    const fineRingMat = new THREE.MeshStandardMaterial({
+      color: isDark ? 0x6b60cc : 0x3930b8,
+      roughness: 0.3,
+      metalness: 0.75,
+    });
+    allToggleMats.push(fineRingMat);
+
+    const fineRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.72, 0.015, 16, 120),
+      fineRingMat
     );
-    innerRing.rotation.x = -Math.PI * 0.32;
-    innerRing.rotation.z = Math.PI * 0.2;
-    rootGroup.add(innerRing);
+    fineRing.rotation.x = -Math.PI * 0.34;
+    fineRing.rotation.y = Math.PI * 0.18;
+    rootGroup.add(fineRing);
 
-    // 3. Four Clickable Orbiting Novaera Pillar Artifacts
+    // 3. Signature 4-Point Star (Star 1) at the top-right apex of the orbital ring
+    const starMat = new THREE.MeshPhysicalMaterial({
+      color: isDark ? 0xffffff : 0x1b1919,
+      emissive: isDark ? 0x6b60cc : 0x3930b8,
+      emissiveIntensity: 0.18,
+      roughness: 0.18,
+      metalness: 0.65,
+      clearcoat: 0.9,
+    });
+    allToggleMats.push(starMat);
+
+    const starMesh = new THREE.Mesh(
+      createFourPointStarGeometry(0.46, 0.12, 0.12),
+      starMat
+    );
+    starMesh.position.set(1.82, 1.72, 0.55);
+    rootGroup.add(starMesh);
+
+    // 4. Four Clickable Orbiting Brand Pillar Artifacts in Official Figma Palette
     const interactables: THREE.Mesh[] = [];
     const artifactGeos = [
-      new THREE.OctahedronGeometry(0.36, 0), // Identity Prism
-      new THREE.BoxGeometry(0.42, 0.64, 0.14), // Digital Monolith
-      new THREE.TorusGeometry(0.28, 0.08, 16, 48), // Creator Orbit
-      new THREE.IcosahedronGeometry(0.32, 0), // Retention Core
+      new THREE.OctahedronGeometry(0.34, 0), // Identity Prism
+      new THREE.BoxGeometry(0.4, 0.6, 0.14), // Digital Monolith
+      new THREE.TorusGeometry(0.26, 0.075, 16, 48), // Creator Orbit
+      new THREE.IcosahedronGeometry(0.3, 0), // Retention Core
     ];
-
-    const orbitAngles = [0.35, 1.9, 3.5, 5.05];
-    const orbitRadii = [3.15, 3.15, 3.15, 3.15];
+    const artifactColors = [0x3930b8, 0xcc5f61, 0x6b60cc, isDark ? 0xffffff : 0x1b1919];
+    const orbitAngles = [0.4, 1.95, 3.55, 5.1];
 
     const artifactMeshes = PILLAR_ARTIFACTS.map((art, idx) => {
       const mat = new THREE.MeshPhysicalMaterial({
-        color: idx % 2 === 0 ? 0xf26a55 : isDark ? 0xffffff : 0x18181b,
-        roughness: 0.25,
-        metalness: 0.55,
-        clearcoat: 0.6,
+        color: artifactColors[idx],
+        roughness: 0.24,
+        metalness: 0.48,
+        clearcoat: 0.65,
       });
       allToggleMats.push(mat);
 
       const mesh = new THREE.Mesh(artifactGeos[idx], mat);
       const a = orbitAngles[idx];
       mesh.position.set(
-        Math.cos(a) * orbitRadii[idx],
-        Math.sin(a * 1.4) * 1.05,
-        Math.sin(a) * orbitRadii[idx]
+        Math.cos(a) * 3.3,
+        Math.sin(a * 1.3) * 0.95,
+        Math.sin(a) * 3.3
       );
-      mesh.userData = { artifact: art, baseAngle: a };
+      mesh.userData = { artifact: art };
       rootGroup.add(mesh);
       interactables.push(mesh);
       return mesh;
     });
 
-    // Subtle architectural floor reference grid (minimal hairline)
+    // Subtle architectural floor reference grid
     const floorGrid = new THREE.GridHelper(
       18,
       18,
-      isDark ? 0x2a2b30 : 0xd4d4d8,
-      isDark ? 0x18191d : 0xe4e4e7
+      isDark ? 0x2f2e34 : 0xd4d4d8,
+      isDark ? 0x1e1d21 : 0xe4e4e7
     );
     floorGrid.position.y = -3.1;
     scene.add(floorGrid);
@@ -338,7 +417,6 @@ export const NovaeraWorld3D: React.FC = () => {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      // Sync wireframe toggle
       allToggleMats.forEach((m) => {
         if ("wireframe" in m) {
           (m as THREE.MeshStandardMaterial).wireframe =
@@ -346,7 +424,6 @@ export const NovaeraWorld3D: React.FC = () => {
         }
       });
 
-      // Gentle auto-orbit + inertial damping
       if (!dragging) {
         controlsRef.current.targetRotY += 0.0022;
       }
@@ -356,10 +433,13 @@ export const NovaeraWorld3D: React.FC = () => {
       rootGroup.rotation.x +=
         (controlsRef.current.targetRotX - rootGroup.rotation.x) * 0.07;
 
-      // Subtle living motion on the Novaera Starburst & gyroscopic rings
-      starburstGroup.rotation.z = Math.sin(t * 0.55) * 0.12;
-      outerRing.rotation.z = t * 0.16;
-      innerRing.rotation.y = -t * 0.24;
+      // Living orbital motion on the Novaera Planet, Ring, and 4-point Star
+      planet.rotation.y = t * 0.24;
+      orbitRing.rotation.z = Math.PI * 0.14 + Math.sin(t * 0.45) * 0.06;
+      fineRing.rotation.z = -t * 0.18;
+
+      starMesh.rotation.y = t * 0.9;
+      starMesh.position.y = 1.72 + Math.sin(t * 1.4) * 0.1;
 
       artifactMeshes.forEach((m, idx) => {
         m.rotation.x = t * (0.4 + idx * 0.12);
@@ -367,10 +447,8 @@ export const NovaeraWorld3D: React.FC = () => {
         m.position.y = Math.sin(t * 0.9 + idx * 1.5) * 0.95;
       });
 
-      // Smooth zoom
       camera.position.z += (controlsRef.current.zoom - camera.position.z) * 0.08;
 
-      // Hover hit-test
       raycaster.setFromCamera(mouse, camera);
       const hits = raycaster.intersectObjects(interactables, false);
       if (hits.length > 0) {
@@ -401,6 +479,7 @@ export const NovaeraWorld3D: React.FC = () => {
       window.removeEventListener("pointerup", onPointerUp);
       dom.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
+      planetTexture.dispose();
       renderer.dispose();
     };
   }, [theme]);
@@ -410,10 +489,9 @@ export const NovaeraWorld3D: React.FC = () => {
       className="relative w-full h-[calc(100vh-72px)] overflow-hidden select-none"
       style={{ backgroundColor: "var(--nv-ground)" }}
     >
-      {/* Live WebGL Canvas Mount */}
       <div ref={mountRef} className="w-full h-full" />
 
-      {/* Entry Curtain (matches thebranx.com /xmas-2026 entry curtain UX) */}
+      {/* Entry Curtain */}
       {!entered && (
         <div
           className="absolute inset-0 z-30 flex items-center justify-center p-6"
@@ -431,19 +509,16 @@ export const NovaeraWorld3D: React.FC = () => {
             }}
           >
             <div className="nv-eyebrow mb-4">Interactive WebGL · Three.js</div>
-            <h1
-              className="nv-h2 m-0 mb-4"
-              style={{ color: "var(--nv-ink)" }}
-            >
-              Novaera 3D Studio
+            <h1 className="nv-h2 m-0 mb-4" style={{ color: "var(--nv-ink)" }}>
+              Novaera 3D World
             </h1>
             <p
               className="m-0 mb-8 text-[15px] leading-relaxed"
               style={{ color: "var(--nv-muted)" }}
             >
-              Drag to orbit our sculpted 6-ray starburst monolith and click the
-              four orbiting brand artifacts to explore how identity, web,
-              creators, and growth interlock.
+              Drag to orbit our sculpted Novaera orbital planet — textured with
+              our signature tricolor wave bands, diagonal ring, and 4-point star
+              — and click the four orbiting brand artifacts.
             </p>
 
             <button
@@ -451,7 +526,7 @@ export const NovaeraWorld3D: React.FC = () => {
               onClick={() => setEntered(true)}
               className="w-full h-[56px] text-[15px] font-medium border-0 cursor-pointer transition-colors bg-[var(--nv-accent)] text-white hover:bg-[var(--nv-ink)]"
             >
-              Enter 3D Studio →
+              Enter 3D World →
             </button>
           </div>
         </div>
@@ -489,8 +564,8 @@ export const NovaeraWorld3D: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              controlsRef.current.targetRotX = 0.18;
-              controlsRef.current.targetRotY = 0.45;
+              controlsRef.current.targetRotX = 0.16;
+              controlsRef.current.targetRotY = -0.45;
               controlsRef.current.zoom = 7.4;
               setSelected(null);
             }}
@@ -519,7 +594,7 @@ export const NovaeraWorld3D: React.FC = () => {
         </div>
       )}
 
-      {/* Bottom 4-Pillar Quick Selector Bar */}
+      {/* Bottom 4-Pillar Selector Bar */}
       {entered && (
         <div
           className="absolute bottom-6 left-6 right-6 z-20 grid grid-cols-2 lg:grid-cols-4"
@@ -568,7 +643,7 @@ export const NovaeraWorld3D: React.FC = () => {
         </div>
       )}
 
-      {/* Right Slide-Over Editorial Inspector Panel */}
+      {/* Right Editorial Inspector Panel */}
       {entered && selected && (
         <aside
           className="absolute top-6 right-6 z-20 w-[calc(100%-3rem)] max-w-[360px] p-7"

@@ -3,15 +3,16 @@
 :root,
 html[data-nv-theme="light"] {
   --nv-paper: #ffffff;
-  --nv-ground: #f2f2f4;
-  --nv-surface: #f2f2f4;
-  --nv-surface-2: #e8e9ec;
-  --nv-surface-3: #dcdde1;
-  --nv-ink: #050608;
-  --nv-muted: #5c6067;
+  --nv-ground: #f3f2f0;
+  --nv-surface: #f4f4f6;
+  --nv-surface-2: #e9e9ee;
+  --nv-surface-3: #dcdce2;
+  --nv-ink: #1b1919;
+  --nv-muted: #5c5b61;
   --nv-line: #e1e2e6;
-  --nv-accent-light: #f26a55;
-  --nv-accent-dark: #ff7a66;
+  --nv-accent-light: #3930b8;
+  --nv-accent-dark: #6b60cc;
+  --nv-rose: #cc5f61;
   --nv-accent: var(--nv-accent-light);
   --nv-accent-ink: #ffffff;
   --nv-nav-height: 72px;
@@ -23,27 +24,27 @@ html[data-nv-theme="light"] {
 }
 
 html[data-nv-theme="dark"] {
-  --nv-paper: #050608;
-  --nv-ground: #0b0c0f;
-  --nv-surface: #151618;
-  --nv-surface-2: #202124;
-  --nv-surface-3: #2c2d31;
+  --nv-paper: #111010;
+  --nv-ground: #1b1919;
+  --nv-surface: #1b1a1c;
+  --nv-surface-2: #242327;
+  --nv-surface-3: #302f35;
   --nv-ink: #ffffff;
-  --nv-muted: #85888e;
-  --nv-line: #232426;
+  --nv-muted: #93929a;
+  --nv-line: #29282c;
   --nv-accent: var(--nv-accent-dark);
   --nv-accent-ink: #ffffff;
 }
 
 @theme {
-  --font-display: var(--font-marcellus), "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  --font-sans: "Helvetica Neue", var(--font-jakarta), Helvetica, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --color-coral: #f26a55;
-  --color-coral-hover: #ff7a66;
-  --color-brand-black: #050608;
+  --font-display: "Marcellus", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Mona Sans", "Helvetica Neue", Helvetica, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-coral: #cc5f61;
+  --color-coral-hover: #c36365;
+  --color-brand-black: #1b1919;
   --color-brand-white: #ffffff;
-  --color-brand-bg-light: #f2f2f4;
+  --color-brand-bg-light: #f3f2f0;
   --color-brand-border: #e1e2e6;
 }
 
@@ -75,7 +76,6 @@ body {
   color: #ffffff;
 }
 
-/* Fluid Typography Helpers matching architectural editorial scale */
 .nv-display {
   font-family: var(--font-display);
   font-weight: 400;
@@ -146,7 +146,6 @@ body {
   padding-inline: var(--nv-pad);
 }
 
-/* Inline sector underline animation */
 .nv-inline-link {
   position: relative;
   display: inline-block;
@@ -173,7 +172,6 @@ body {
   background-color: var(--nv-accent);
 }
 
-/* Custom hairline scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
