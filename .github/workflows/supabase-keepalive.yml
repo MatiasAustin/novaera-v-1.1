@@ -1,0 +1,79 @@
+name: Supabase Anti-Pause Keepalive
+
+on:
+  schedule:
+    # Runs every 3 days at 04:00 UTC (well within the 6-day pause threshold)
+    - cron: '0 4 */3 * *'
+  workflow_dispatch: # Allows manual trigger anytime from GitHub Actions UI
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    name: Ping Supabase Instance
+    steps:
+      - name: Ping Supabase Database & REST API
+        env:
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          echo "=========================================="
+          echo "  NOVAERA SUPABASE KEEPALIVE CRON JOB"
+          echo "=========================================="
+          echo "Current UTC Time: $(date -u)"
+
+          SUCCESS=0
+
+          # 1. Direct REST ping to Supabase if credentials are provided in GitHub Secrets
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            echo "Executing query to Supabase REST API..."
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X GET \
+              "$SUPABASE_URL/rest/v1/leads?select=id&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              --max-time 15)
+            echo "Supabase REST Status: $HTTP_CODE"
+            if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 400 ]; then
+              echo "✅ Supabase project successfully contacted directly via REST API!"
+              SUCCESS=1
+            else
+              echo "⚠️ REST returned status $HTTP_CODE, trying fallback health check..."
+              HEALTH_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X GET \
+                "$SUPABASE_URL/rest/v1/" \
+                -H "apikey: $SUPABASE_ANON_KEY" \
+                -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+                --max-time 15)
+              echo "Supabase Root Status: $HEALTH_CODE"
+              if [ "$HEALTH_CODE" -ge 200 ] && [ "$HEALTH_CODE" -lt 400 ]; then
+                echo "✅ Supabase project pinged via root API endpoint!"
+                SUCCESS=1
+              fi
+            fi
+          fi
+
+          # 2. Ping via deployed Next.js App Keepalive API
+          if [ -n "$APP_URL" ]; then
+            echo "Pinging Next.js Keepalive API at $APP_URL/api/cron/keepalive..."
+            AUTH_HEADER=""
+            if [ -n "$CRON_SECRET" ]; then
+              AUTH_HEADER="-H \"Authorization: Bearer $CRON_SECRET\""
+            fi
+            
+            APP_HTTP_CODE=$(curl -s -o /tmp/resp.json -w "%{http_code}" -X GET \
+              "$APP_URL/api/cron/keepalive" \
+              $AUTH_HEADER \
+              --max-time 20)
+            echo "App Endpoint HTTP Status: $APP_HTTP_CODE"
+            cat /tmp/resp.json 2>/dev/null || true
+            echo ""
+            if [ "$APP_HTTP_CODE" -ge 200 ] && [ "$APP_HTTP_CODE" -lt 400 ]; then
+              SUCCESS=1
+            fi
+          fi
+
+          if [ "$SUCCESS" -eq 1 ]; then
+            echo "🎉 SUCCESS: Supabase inactivity timer reset. Project will remain active!"
+          else
+            echo "ℹ️ Note: Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (or NEXT_PUBLIC_APP_URL) in repository GitHub Secrets to activate automated cloud pinging."
+          fi

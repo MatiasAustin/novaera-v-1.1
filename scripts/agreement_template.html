@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NOVAERA — Client Onboarding & Terms (Dearlencia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0F172A;
+    background-color: #E2E8F0;
+    line-height: 1.48;
+    font-size: 11px;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    max-height: 297mm;
+    padding: 15mm 18mm 13mm 18mm;
+    margin: 0 auto 20px auto;
+    background: #FFFFFF;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  @media print {
+    body {
+      background: transparent;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+      height: 297mm;
+      max-height: 297mm;
+    }
+  }
+
+  /* Typography */
+  .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 14px;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+  }
+  .brand-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 16.5px;
+    letter-spacing: 0.12em;
+    color: #0A0A0A;
+  }
+  .brand-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #F26A55;
+    text-transform: uppercase;
+    padding-left: 10px;
+    border-left: 1px solid #CBD5E1;
+  }
+  .doc-meta {
+    text-align: right;
+  }
+  .doc-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 600;
+    color: #64748B;
+    letter-spacing: 0.05em;
+  }
+  .doc-client-tag {
+    display: inline-block;
+    background: #FFF1EE;
+    color: #F26A55;
+    border: 1px solid rgba(242, 106, 85, 0.25);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Running Footer */
+  .page-footer {
+    padding-top: 10px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .page-footer .page-number {
+    color: #0A0A0A;
+    font-weight: 700;
+  }
+
+  /* Section Title Block */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #F26A55;
+    background: #FFF1EE;
+    border: 1px solid rgba(242, 106, 85, 0.25);
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    color: #0A0A0A;
+    text-transform: uppercase;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: #E2E8F0;
+  }
+
+  /* Cards & Panels */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 11px 14px;
+  }
+  .card-light {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 11px 14px;
+  }
+  .card-coral {
+    background: #FFF9F8;
+    border: 1px solid rgba(242, 106, 85, 0.25);
+    border-radius: 8px;
+    padding: 11px 14px;
+  }
+  .card-dark {
+    background: #0A0A0A;
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-info {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 5px 12px;
+    align-items: baseline;
+    font-size: 10.5px;
+  }
+  .info-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .info-value {
+    color: #0A0A0A;
+    font-weight: 500;
+  }
+
+  /* Badges & Pills */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #F1F5F9;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 600;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .pill-coral {
+    background: #FFF1EE;
+    color: #F26A55;
+    border-color: rgba(242, 106, 85, 0.3);
+  }
+  .pill-dark {
+    background: #0A0A0A;
+    color: #FFFFFF;
+    border-color: #0A0A0A;
+  }
+
+  /* Icons */
+  .check-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #FFF1EE;
+    color: #F26A55;
+    font-size: 8px;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Notice Box */
+  .notice-box {
+    border-left: 3px solid #F26A55;
+    background: #FFF9F8;
+    padding: 9px 13px;
+    border-radius: 0 6px 6px 0;
+    font-size: 9.5px;
+    color: #4A2821;
+    line-height: 1.45;
+  }
+
+  /* Fee Callout */
+  .fee-card {
+    background: linear-gradient(135deg, #0A0A0A 0%, #171717 100%);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 13px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fee-left .fee-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #F26A55;
+    text-transform: uppercase;
+  }
+  .fee-left .fee-amount {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin-top: 2px;
+  }
+  .fee-right {
+    text-align: right;
+    border-left: 1px solid rgba(255,255,255,0.15);
+    padding-left: 18px;
+  }
+  .fee-right .fee-sgd {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #F26A55;
+  }
+  .fee-right .fee-rate {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #94A3B8;
+    margin-top: 2px;
+  }
+
+  /* Features List */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+  }
+  .scope-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 10px;
+    color: #1E293B;
+  }
+
+  /* Sign Block */
+  .sign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .sign-box {
+    border: 1px dashed #CBD5E1;
+    background: #FAFBFD;
+    border-radius: 8px;
+    padding: 11px 14px;
+  }
+  .sign-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #64748B;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .sign-line {
+    margin-top: 20px;
+    border-bottom: 1px solid #94A3B8;
+    padding-bottom: 2px;
+    font-size: 9.5px;
+    color: #0A0A0A;
+    font-weight: 600;
+  }
+  .sign-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #64748B;
+    margin-top: 4px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ========================================== PAGE 1: BRIEFING & INVESTMENT ========================================== -->
+<div class="page" id="page-1">
+  <div>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="brand-group">
+        <img class="logo-img" src="data:image/png;base64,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" alt="NOVAERA">
+        <span class="brand-name">NOVAERA</span>
+        <span class="brand-tag">DIGITAL INFRASTRUCTURE</span>
+      </div>
+      <div class="doc-meta">
+        <div class="doc-ref">REF: NE-OB-2026-DL</div>
+        <div class="doc-client-tag">CLIENT: DEARLENCIA (SG)</div>
+      </div>
+    </div>
+
+    <!-- Title Section -->
+    <div style="margin-bottom: 12px;">
+      <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+        <span style="width: 6px; height: 6px; background: #F26A55; border-radius: 50%;"></span>
+        <span class="font-mono" style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.18em; color: #F26A55; text-transform: uppercase;">
+          WEBSITE PROJECT — CLIENT ONBOARDING & TERMS
+        </span>
+      </div>
+      <h1 class="font-display" style="font-size: 21px; font-weight: 800; color: #0A0A0A; letter-spacing: -0.01em; line-height: 1.15;">
+        Website Project — Client Onboarding & Terms
+      </h1>
+      <p style="font-size: 10px; color: #475569; margin-top: 4px; line-height: 1.45;">
+        Thank you for choosing <strong>NOVAERA</strong> for your website project. This document outlines the project scope, pricing, working process, responsibilities, and terms related to your website development.
+      </p>
+    </div>
+
+    <!-- Important Notice Callout -->
+    <div class="notice-box" style="margin-bottom: 12px;">
+      <div class="font-mono" style="font-weight: 700; font-size: 8.5px; letter-spacing: 0.08em; color: #F26A55; margin-bottom: 2px;">
+        MANDATORY CLIENT CONFIRMATION NOTICE
+      </div>
+      Please review the information below carefully. By replying <strong>“AGREE”</strong> in the project chat, you confirm that you understand and accept these terms and that NOVAERA may proceed with the project and payment process.
+    </div>
+
+    <!-- Section 01: PROJECT INFORMATION -->
+    <div style="margin-bottom: 12px;">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">Project Information</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 10px;">
+        <!-- Parameters -->
+        <div class="card-light">
+          <div class="font-mono" style="font-size: 8.5px; font-weight: 700; color: #0A0A0A; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+            <span>PROJECT PARAMETERS</span>
+            <span class="pill pill-coral" style="padding: 1.5px 6px; font-size: 7.5px;">NEW BUILD</span>
+          </div>
+          <div class="grid-info">
+            <div class="info-label">Client / Brand</div>
+            <div class="info-value"><strong>Dearlencia</strong></div>
+
+            <div class="info-label">Location</div>
+            <div class="info-value">Singapore</div>
+
+            <div class="info-label">Project Type</div>
+            <div class="info-value">New E-commerce Website</div>
+
+            <div class="info-label">Current Site</div>
+            <div class="info-value">None (New Digital Build)</div>
+
+            <div class="info-label">Reference Site</div>
+            <div class="info-value" style="font-family: 'JetBrains Mono', monospace; color: #F26A55; font-weight: 600;">ezie.me</div>
+          </div>
+        </div>
+
+        <!-- Strategy & Audience -->
+        <div class="card-light">
+          <div class="font-mono" style="font-size: 8.5px; font-weight: 700; color: #0A0A0A; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;">
+            PRIMARY GOAL & TARGET AUDIENCE
+          </div>
+          <div style="margin-bottom: 6px;">
+            <div class="info-label" style="margin-bottom: 2px;">Primary Goal</div>
+            <div style="font-size: 10px; color: #1E293B; line-height: 1.35;">
+              Build a premium, aesthetic, and conversion-focused e-commerce website designed to support product discovery and purchases.
+            </div>
+          </div>
+          <div>
+            <div class="info-label" style="margin-bottom: 2px;">Target Audience</div>
+            <div style="font-size: 10px; color: #1E293B; line-height: 1.35;">
+              Women aged approximately 22–50 who value aesthetic, practicality, and quality.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creative Direction Specification Card -->
+      <div class="card">
+        <div class="font-mono" style="font-size: 8.5px; font-weight: 700; color: #0A0A0A; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">
+          BRAND & VISUAL DIRECTION SPECIFICATION
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="info-label" style="margin-bottom: 3px;">Brand Direction Attributes</div>
+            <div class="pill-group">
+              <span class="pill pill-dark">Effortless</span>
+              <span class="pill pill-dark">Timeless</span>
+              <span class="pill pill-coral">Premium</span>
+              <span class="pill pill-dark">Aesthetic</span>
+              <span class="pill pill-dark">Practical</span>
+            </div>
+          </div>
+          <div>
+            <div class="info-label" style="margin-bottom: 3px;">Visual Direction Standards</div>
+            <ul style="list-style: none; font-size: 9.5px; color: #334155; display: flex; flex-direction: column; gap: 2.5px;">
+              <li style="display: flex; align-items: center; gap: 5px;">
+                <span class="check-icon">✓</span> Clean and refined aesthetic
+              </li>
+              <li style="display: flex; align-items: center; gap: 5px;">
+                <span class="check-icon">✓</span> No neon colors — restrained neutral palette
+              </li>
+              <li style="display: flex; align-items: center; gap: 5px;">
+                <span class="check-icon">✓</span> Strong emphasis on product presentation and usability
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 02: WEBSITE DEVELOPMENT FEE -->
+    <div>
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Website Development Fee</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="fee-card" style="margin-bottom: 8px;">
+        <div class="fee-left" style="width: 100%;">
+          <div class="fee-label">Agreed Development Investment</div>
+          <div class="fee-amount">IDR 20,000,000</div>
+          <div style="font-size: 9px; color: #CBD5E1; margin-top: 2px;">
+            Covers the agreed website design & development scope outlined in this document and approved project scope.
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 9px; color: #64748B; line-height: 1.42; background: #F8FAFC; padding: 7px 12px; border-radius: 6px; border: 1px solid #E2E8F0;">
+        The development fee covers the agreed website design and development scope outlined in this document and the approved project scope. The development fee does not include recurring operational costs such as domain, hosting, maintenance, third-party subscriptions, payment gateway fees, or other external services unless explicitly stated otherwise.
+      </div>
+    </div>
+  </div>
+
+  <!-- Running Footer -->
+  <div class="page-footer">
+    <span>NOVAERA • PREMIUM REVENUE GROWTH SYSTEMS & DIGITAL INFRASTRUCTURE</span>
+    <span>CONFIDENTIAL & PROPRIETARY</span>
+    <span class="page-number">PAGE 1 OF 4</span>
+  </div>
+</div>
+
+
+<!-- ========================================== PAGE 2: SCOPE & RESPONSIBILITIES ========================================== -->
+<div class="page" id="page-2">
+  <div>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="brand-group">
+        <img class="logo-img" src="data:image/png;base64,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" alt="NOVAERA">
+        <span class="brand-name">NOVAERA</span>
+        <span class="brand-tag">DIGITAL INFRASTRUCTURE</span>
+      </div>
+      <div class="doc-meta">
+        <div class="doc-ref">REF: NE-OB-2026-DL</div>
+        <div class="doc-client-tag">CLIENT: DEARLENCIA (SG)</div>
+      </div>
+    </div>
+
+    <!-- Section 03: WEBSITE SCOPE -->
+    <div style="margin-bottom: 12px;">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Website Scope & Core Architecture</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card-light">
+        <p style="font-size: 9.5px; color: #475569; margin-bottom: 9px;">
+          The website will be developed based on the agreed project scope and information provided during onboarding. Potential website functionality includes:
+        </p>
+        <div class="scope-grid">
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>E-commerce Functionality:</strong> Complete shopping bag, cart management, and seamless checkout flow.</div>
+          </div>
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Product Catalogue:</strong> Filterable, categorized collection displays and high-converting product pages.</div>
+          </div>
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Online Payment Integration:</strong> Secure checkout integration with supported payment gateways.</div>
+          </div>
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Shipping Configuration:</strong> Local Singapore shipping parameters, rates, and fulfillment rules.</div>
+          </div>
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Analytics & Tracking:</strong> E-commerce conversion tracking and data infrastructure for business insights.</div>
+          </div>
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Social Media Integration:</strong> Official brand channel links, visual embeds, and social sharing features.</div>
+          </div>
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Newsletter / Email Functionality:</strong> Email capture forms and customer list growth logic where applicable.</div>
+          </div>
+          <div class="scope-item">
+            <span class="check-icon">✓</span>
+            <div><strong>Customer Account Functionality:</strong> Customer portal, order history review, and saved profiles where applicable.</div>
+          </div>
+          <div class="scope-item" style="grid-column: span 2;">
+            <span class="check-icon">✓</span>
+            <div><strong>Product & Content Management:</strong> Intuitive administrative backend allowing client product catalogue updates and content management.</div>
+          </div>
+        </div>
+        <div style="font-size: 8.5px; color: #64748B; margin-top: 9px; border-top: 1px solid #E2E8F0; padding-top: 6px; line-height: 1.4;">
+          The exact pages, features, integrations, and functionality will follow the agreed project scope. Any functionality requested after the project scope has been approved may be treated as additional work and quoted separately.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 04: CLIENT RESPONSIBILITIES -->
+    <div style="margin-bottom: 12px;">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Client Responsibilities & Asset Checklist</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card">
+        <p style="font-size: 9.5px; color: #475569; margin-bottom: 7px;">
+          The client is responsible for providing the information and assets required to complete the website, including where applicable:
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px 10px; font-size: 9px; color: #1E293B;">
+          <div style="display: flex; align-items: center; gap: 5px;">• Brand information</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Product images</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Business contact details</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Product information</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Logo & brand assets</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Social media links</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Product names & descriptions</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Shipping information</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Store policies & legal terms</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Product pricing</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Payment account details</div>
+          <div style="display: flex; align-items: center; gap: 5px;">• Required 3rd-party access</div>
+        </div>
+
+        <div class="notice-box" style="margin-top: 9px; font-size: 8.5px; padding: 6px 11px;">
+          <strong>Timeline Impact & Delay Disclaimer:</strong> Delays in providing required materials, approvals, credentials, or feedback may affect the project timeline. NOVAERA is not responsible for delays caused by missing or late client materials, third-party platforms, payment providers, hosting providers, domain providers, or other external services.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 05: DESIGN & REVISION PROCESS -->
+    <div>
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <span class="section-title">Design & Revision Process</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card-light" style="font-size: 9.5px; color: #334155; line-height: 1.48; padding: 11px 14px;">
+        The website will be designed according to the agreed brand direction and project objectives. The client will have the opportunity to provide feedback during the design and development process. Feedback should be <strong>consolidated and provided clearly</strong> to avoid unnecessary delays. Requests that significantly change the approved direction, structure, functionality, or scope may require additional fees and timeline adjustments.
+      </div>
+    </div>
+  </div>
+
+  <!-- Running Footer -->
+  <div class="page-footer">
+    <span>NOVAERA • PREMIUM REVENUE GROWTH SYSTEMS & DIGITAL INFRASTRUCTURE</span>
+    <span>CONFIDENTIAL & PROPRIETARY</span>
+    <span class="page-number">PAGE 2 OF 4</span>
+  </div>
+</div>
+
+
+<!-- ========================================== PAGE 3: INFRASTRUCTURE & MAINTENANCE ========================================== -->
+<div class="page" id="page-3">
+  <div>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="brand-group">
+        <img class="logo-img" src="data:image/png;base64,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" alt="NOVAERA">
+        <span class="brand-name">NOVAERA</span>
+        <span class="brand-tag">DIGITAL INFRASTRUCTURE</span>
+      </div>
+      <div class="doc-meta">
+        <div class="doc-ref">REF: NE-OB-2026-DL</div>
+        <div class="doc-client-tag">CLIENT: DEARLENCIA (SG)</div>
+      </div>
+    </div>
+
+    <!-- Section 06 & 07: DOMAIN & HOSTING -->
+    <div class="grid-2" style="margin-bottom: 11px;">
+      <!-- Domain -->
+      <div class="card">
+        <div class="section-header" style="margin-bottom: 5px;">
+          <span class="section-num">06</span>
+          <span class="section-title" style="font-size: 11px;">Domain Name</span>
+        </div>
+        <ul style="list-style: none; font-size: 9px; color: #475569; display: flex; flex-direction: column; gap: 3.5px; line-height: 1.38;">
+          <li>• Domain registration and renewal are <strong>not included</strong> in the website development fee.</li>
+          <li>• The domain remains client property and should preferably be registered under the client's own account.</li>
+          <li>• If NOVAERA assists: domain fees are billed separately; registration and renewal costs are paid by the client.</li>
+          <li>• Domain renewal is client responsibility unless a separate maintenance arrangement is agreed.</li>
+          <li>• NOVAERA is not responsible for domain expiration caused by late or failed renewal payments.</li>
+          <li>• Domain availability and pricing are set by the registrar and may change at any time.</li>
+        </ul>
+      </div>
+
+      <!-- Hosting -->
+      <div class="card">
+        <div class="section-header" style="margin-bottom: 5px;">
+          <span class="section-num">07</span>
+          <span class="section-title" style="font-size: 11px;">Website Hosting</span>
+        </div>
+        <ul style="list-style: none; font-size: 9px; color: #475569; display: flex; flex-direction: column; gap: 3.5px; line-height: 1.38;">
+          <li>• Website hosting is not included in the website development fee.</li>
+          <li>• Hosting is a recurring 3rd-party service required to keep the website accessible online.</li>
+          <li>• Billed separately from development and paid by the client.</li>
+          <li>• Dependent on the hosting plan, storage, traffic, features, and infrastructure required.</li>
+          <li>• If NOVAERA manages hosting, the applicable fee will be communicated separately.</li>
+          <li>• Hosting fees must remain active for the website to remain online.</li>
+          <li>• NOVAERA is not responsible for service interruptions, outages, pricing changes, or technical issues caused by third-party hosting providers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 08: WEBSITE MAINTENANCE -->
+    <div style="margin-bottom: 11px;">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <span class="section-title">Website Maintenance Ecosystem</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div style="font-size: 9.5px; color: #475569; margin-bottom: 7px;">
+        Website maintenance is a separate recurring service and is not included in the development fee.
+      </div>
+
+      <!-- Pricing Tier Comparison -->
+      <div class="grid-2" style="margin-bottom: 7px;">
+        <div class="card-light" style="display: flex; justify-content: space-between; align-items: center; padding: 9px 13px;">
+          <div>
+            <div class="info-label">Standard Maintenance Fee</div>
+            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 700; color: #64748B; text-decoration: line-through;">
+              IDR 3,000,000 / mo
+            </div>
+          </div>
+          <span class="pill" style="font-size: 7.5px;">STANDARD RATE</span>
+        </div>
+
+        <div class="card-coral" style="display: flex; justify-content: space-between; align-items: center; padding: 9px 13px;">
+          <div>
+            <div class="info-label" style="color: #F26A55;">Special Project Client Rate</div>
+            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16.5px; font-weight: 800; color: #F26A55;">
+              IDR 1,500,000 / mo
+            </div>
+          </div>
+          <span class="pill pill-coral" style="font-size: 8px; font-weight: 700;">50% DISCOUNTED RATE</span>
+        </div>
+      </div>
+
+      <!-- Complimentary Privilege Banner -->
+      <div class="card-dark" style="margin-bottom: 7px; padding: 9px 15px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="font-mono" style="font-size: 8px; font-weight: 700; letter-spacing: 0.14em; color: #F26A55;">
+            COMPLIMENTARY ONBOARDING PRIVILEGE
+          </div>
+          <div class="font-display" style="font-size: 12.5px; font-weight: 700; margin-top: 2px;">
+            First 3 Months Website Maintenance Free of Charge
+          </div>
+          <div style="font-size: 8.5px; color: #CBD5E1; margin-top: 2px;">
+            Maintenance billing begins from Month 4 after launch/handover. Has no cash value and cannot be exchanged for refund or credit.
+          </div>
+        </div>
+        <div style="background: rgba(242, 106, 85, 0.2); border: 1px solid #F26A55; padding: 3.5px 11px; border-radius: 6px; text-align: center;">
+          <div class="font-mono" style="font-size: 11px; font-weight: 800; color: #F26A55;">3 MONTHS</div>
+          <div class="font-mono" style="font-size: 7px; color: #FFFFFF;">100% FREE</div>
+        </div>
+      </div>
+
+      <!-- Scope Breakdown Side-by-Side -->
+      <div class="grid-2">
+        <div class="card" style="padding: 9px 11px;">
+          <div class="font-mono" style="font-size: 8px; font-weight: 700; color: #166534; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; display: flex; align-items: center; gap: 4px;">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: #22C55E;"></span>
+            MAINTENANCE MAY INCLUDE
+          </div>
+          <ul style="list-style: none; font-size: 8px; color: #334155; display: flex; flex-direction: column; gap: 2.5px;">
+            <li>✓ Website updates & content refreshes</li>
+            <li>✓ Product catalogue updates</li>
+            <li>✓ Minor design adjustments</li>
+            <li>✓ Routine technical checks</li>
+            <li>✓ Bug fixes related to the implemented website</li>
+            <li>✓ Plugin, application, or integration updates</li>
+            <li>✓ Basic website monitoring</li>
+            <li>✓ General technical assistance</li>
+          </ul>
+        </div>
+
+        <div class="card" style="padding: 9px 11px;">
+          <div class="font-mono" style="font-size: 8px; font-weight: 700; color: #991B1B; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; display: flex; align-items: center; gap: 4px;">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: #EF4444;"></span>
+            MAINTENANCE DOES NOT INCLUDE
+          </div>
+          <ul style="list-style: none; font-size: 8px; color: #64748B; display: flex; flex-direction: column; gap: 2.5px;">
+            <li>✕ New website pages & major redesigns</li>
+            <li>✕ New major features & custom functionality</li>
+            <li>✕ New custom development & new integrations</li>
+            <li>✕ Extensive content entry</li>
+            <li>✕ Third-party subscription fees</li>
+            <li>✕ Domain fees & hosting fees</li>
+            <li>✕ Payment gateway & platform transaction fees</li>
+            <li><em>*Work outside scope quoted separately. Discontinue with notice.</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 09: THIRD-PARTY SERVICES & FEES -->
+    <div>
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <span class="section-title">Third-Party Services & Operational Fees</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card-light" style="font-size: 9px; color: #334155; line-height: 1.38; padding: 9px 13px;">
+        <p style="margin-bottom: 5px;">
+          Third-party services are not included in the website development fee unless specifically stated. Any third-party fees required for the website are the client's responsibility. NOVAERA may recommend suitable third-party services based on the project's requirements:
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px 10px; color: #475569; font-size: 8.5px;">
+          <div>• Domain registration</div>
+          <div>• Payment gateway fees</div>
+          <div>• Premium plugins & themes</div>
+          <div>• Web hosting services</div>
+          <div>• Payment transaction fees</div>
+          <div>• Third-party applications</div>
+          <div>• Shopify / platform fees</div>
+          <div>• Email hosting services</div>
+          <div>• External APIs & stock assets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Running Footer -->
+  <div class="page-footer">
+    <span>NOVAERA • PREMIUM REVENUE GROWTH SYSTEMS & DIGITAL INFRASTRUCTURE</span>
+    <span>CONFIDENTIAL & PROPRIETARY</span>
+    <span class="page-number">PAGE 3 OF 4</span>
+  </div>
+</div>
+
+
+<!-- ========================================== PAGE 4: COMMERCIALS, ACCEPTANCE & SIGN-OFF ========================================== -->
+<div class="page" id="page-4">
+  <div>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="brand-group">
+        <img class="logo-img" src="data:image/png;base64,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" alt="NOVAERA">
+        <span class="brand-name">NOVAERA</span>
+        <span class="brand-tag">DIGITAL INFRASTRUCTURE</span>
+      </div>
+      <div class="doc-meta">
+        <div class="doc-ref">REF: NE-OB-2026-DL</div>
+        <div class="doc-client-tag">CLIENT: DEARLENCIA (SG)</div>
+      </div>
+    </div>
+
+    <!-- Section 10 & 11: PAYMENT TERMS & TIMELINE -->
+    <div class="grid-2" style="margin-bottom: 7px;">
+      <!-- Payment Terms -->
+      <div class="card">
+        <div class="section-header" style="margin-bottom: 4px;">
+          <span class="section-num">10</span>
+          <span class="section-title" style="font-size: 10.5px;">Payment Terms</span>
+        </div>
+        <div style="font-size: 8.5px; color: #334155; line-height: 1.38;">
+          • Agreed website development fee: <strong>IDR 20,000,000</strong>.<br>
+          • The project will proceed to the payment stage after confirming by replying <strong>“AGREE”</strong>.<br>
+          • Payment must be completed according to the invoice provided by NOVAERA.<br>
+          • Development work will commence after required payment has been received and scheduled.<br>
+          • Domain, hosting, maintenance, and third-party fees will be invoiced separately where applicable.
+        </div>
+      </div>
+
+      <!-- Project Timeline -->
+      <div class="card">
+        <div class="section-header" style="margin-bottom: 4px;">
+          <span class="section-num">11</span>
+          <span class="section-title" style="font-size: 10.5px;">Project Timeline</span>
+        </div>
+        <div style="font-size: 8.5px; color: #334155; line-height: 1.38;">
+          • Estimated timeline based on scope, responsiveness, assets, and turnaround.<br>
+          • <strong>The client has indicated a preferred launch target of the first week of November.</strong><br>
+          • This target may be adjusted if project requirements, client feedback, content delivery, approvals, or third-party dependencies affect the development schedule.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 12, 13, 14, 15: GOVERNANCE & PROTOCOLS (4 DISTINCT CARDS) -->
+    <div class="grid-4" style="margin-bottom: 7px;">
+      <!-- 12. Approval & Launch -->
+      <div class="card-light" style="padding: 7px 9px;">
+        <div class="font-mono" style="font-size: 7.5px; font-weight: 700; color: #0A0A0A; margin-bottom: 3px; display: flex; align-items: center; gap: 3px;">
+          <span class="section-num" style="padding: 0.5px 3.5px; font-size: 7px;">12</span>
+          <span>APPROVAL & LAUNCH</span>
+        </div>
+        <div style="font-size: 7.8px; color: #475569; line-height: 1.3;">
+          Client checks content, product info, pricing, links, contacts, shipping, payments & policies before launch. Post-launch changes fall under maintenance or new quotes.
+        </div>
+      </div>
+
+      <!-- 13. Ownership & Access -->
+      <div class="card-light" style="padding: 7px 9px;">
+        <div class="font-mono" style="font-size: 7.5px; font-weight: 700; color: #0A0A0A; margin-bottom: 3px; display: flex; align-items: center; gap: 3px;">
+          <span class="section-num" style="padding: 0.5px 3.5px; font-size: 7px;">13</span>
+          <span>OWNERSHIP & ACCESS</span>
+        </div>
+        <div style="font-size: 7.8px; color: #475569; line-height: 1.3;">
+          Upon full settlement, client retains ownership of custom assets and accounts, subject to platform terms. NOVAERA retains access required for support.
+        </div>
+      </div>
+
+      <!-- 14. Additional Work -->
+      <div class="card-light" style="padding: 7px 9px;">
+        <div class="font-mono" style="font-size: 7.5px; font-weight: 700; color: #0A0A0A; margin-bottom: 3px; display: flex; align-items: center; gap: 3px;">
+          <span class="section-num" style="padding: 0.5px 3.5px; font-size: 7px;">14</span>
+          <span>ADDITIONAL WORK</span>
+        </div>
+        <div style="font-size: 7.8px; color: #475569; line-height: 1.3;">
+          Requests outside approved scope (new pages, features, logic, integrations) will be quoted separately and proceed only after mutual agreement.
+        </div>
+      </div>
+
+      <!-- 15. Communication -->
+      <div class="card-light" style="padding: 7px 9px;">
+        <div class="font-mono" style="font-size: 7.5px; font-weight: 700; color: #0A0A0A; margin-bottom: 3px; display: flex; align-items: center; gap: 3px;">
+          <span class="section-num" style="padding: 0.5px 3.5px; font-size: 7px;">15</span>
+          <span>COMMUNICATION</span>
+        </div>
+        <div style="font-size: 7.8px; color: #475569; line-height: 1.3;">
+          Primary communication is via project chat. Clear and timely feedback is expected. A single client decision-maker is preferred for consistency.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 16: CLIENT ACCEPTANCE (10 VERBATIM POINTS) -->
+    <div style="margin-bottom: 7px;">
+      <div class="section-header" style="margin-bottom: 4px;">
+        <span class="section-num">16</span>
+        <span class="section-title" style="font-size: 11px;">Client Acceptance & Confirmation Terms</span>
+        <div class="section-line"></div>
+      </div>
+
+      <p style="font-size: 8.5px; color: #475569; margin-bottom: 4px;">
+        By replying <strong>“AGREE”</strong> to this document, the client formally acknowledges and confirms that:
+      </p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3.5px 9px;">
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">01</strong>
+          <span>The project development fee of IDR 20,000,000 has been agreed upon.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">02</strong>
+          <span>Domain costs are separate from the website development fee.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">03</strong>
+          <span>Hosting costs are separate from the website development fee.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">04</strong>
+          <span>Standard website maintenance is IDR 3,000,000/month, with a special discounted rate of IDR 1,500,000/month.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">05</strong>
+          <span>The first 3 months of website maintenance are provided free of charge.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">06</strong>
+          <span>Maintenance billing will begin from Month 4 after the website launch or project handover.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">07</strong>
+          <span>Third-party services and subscriptions are billed separately unless explicitly stated otherwise.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">08</strong>
+          <span>Additional work outside the agreed scope may incur additional fees.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">09</strong>
+          <span>Project timelines depend on timely client feedback, content, approvals, and third-party services.</span>
+        </div>
+        <div style="display: flex; gap: 5px; font-size: 8.2px; color: #1E293B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 6px; border-radius: 4px;">
+          <strong style="color: #F26A55; font-family: 'JetBrains Mono';">10</strong>
+          <span>The client is ready to proceed to the payment stage.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 17: NEXT STEP -->
+    <div>
+      <div class="section-header" style="margin-bottom: 4px;">
+        <span class="section-num">17</span>
+        <span class="section-title" style="font-size: 11px;">Next Step & Execution</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="card-coral" style="display: flex; justify-content: space-between; align-items: center; padding: 9px 13px; margin-bottom: 7px;">
+        <div>
+          <div class="font-mono" style="font-size: 8px; font-weight: 700; color: #F26A55; letter-spacing: 0.12em;">ACTION REQUIRED</div>
+          <div class="font-display" style="font-size: 13.5px; font-weight: 800; color: #0A0A0A;">
+            To proceed with the project, please reply: <span style="color: #F26A55;">“AGREE”</span>
+          </div>
+          <div style="font-size: 8.5px; color: #475569; margin-top: 1px;">
+            Once NOVAERA receives your confirmation, we will proceed with the payment invoice and project scheduling.
+          </div>
+        </div>
+        <div style="background: #0A0A0A; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 6px 14px; border-radius: 5px; letter-spacing: 0.08em; white-space: nowrap;">
+          REPLY “AGREE”
+        </div>
+      </div>
+
+      <!-- Execution Panel -->
+      <div class="sign-grid">
+        <div class="sign-box">
+          <div class="sign-header">PREPARED BY SERVICE PROVIDER</div>
+          <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 3px;">
+            <img class="logo-img" src="data:image/png;base64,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" alt="NOVAERA" style="width: 18px; height: 18px;">
+            <span class="font-display" style="font-weight: 800; font-size: 12px; letter-spacing: 0.08em; color: #0A0A0A;">NOVAERA</span>
+          </div>
+          <div style="font-size: 8px; color: #64748B;">
+            Premium Revenue Growth Systems & Digital Infrastructure
+          </div>
+          <div class="sign-line">Authorized NOVAERA Representative</div>
+          <div class="sign-meta">STATUS: TRANSMITTED • READY FOR EXECUTION</div>
+        </div>
+
+        <div class="sign-box">
+          <div class="sign-header">CONFIRMED & ACCEPTED BY CLIENT</div>
+          <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; color: #0A0A0A; margin-bottom: 3px;">
+            DEARLENCIA (SINGAPORE)
+          </div>
+          <div style="font-size: 8px; color: #64748B;">
+            Client Acceptance via Project Chat Response
+          </div>
+          <div class="sign-line">Chat Confirmation: “AGREE”</div>
+          <div class="sign-meta">TARGET LAUNCH: 1ST WEEK OF NOVEMBER</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Running Footer -->
+  <div class="page-footer">
+    <span>NOVAERA • PREMIUM REVENUE GROWTH SYSTEMS & DIGITAL INFRASTRUCTURE</span>
+    <span>CONFIDENTIAL & PROPRIETARY</span>
+    <span class="page-number">PAGE 4 OF 4</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root,
+html[data-nv-theme="light"] {
+  --nv-paper: #ffffff;
+  --nv-ground: #f2f2f4;
+  --nv-surface: #f2f2f4;
+  --nv-surface-2: #e8e9ec;
+  --nv-surface-3: #dcdde1;
+  --nv-ink: #050608;
+  --nv-muted: #5c6067;
+  --nv-line: #e1e2e6;
+  --nv-accent-light: #f26a55;
+  --nv-accent-dark: #ff7a66;
+  --nv-accent: var(--nv-accent-light);
+  --nv-accent-ink: #ffffff;
+  --nv-nav-height: 72px;
+  --nv-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --nv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nv-ease-cross: cubic-bezier(0.65, 0, 0.35, 1);
+  --nv-pad: clamp(24px, 4vw, 64px);
+  --nv-sec-y: clamp(88px, 10vw, 168px);
+}
+
+html[data-nv-theme="dark"] {
+  --nv-paper: #050608;
+  --nv-ground: #0b0c0f;
+  --nv-surface: #151618;
+  --nv-surface-2: #202124;
+  --nv-surface-3: #2c2d31;
+  --nv-ink: #ffffff;
+  --nv-muted: #85888e;
+  --nv-line: #232426;
+  --nv-accent: var(--nv-accent-dark);
+  --nv-accent-ink: #ffffff;
+}
+
+@theme {
+  --font-display: var(--font-marcellus), "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Helvetica Neue", var(--font-jakarta), Helvetica, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-coral: #f26a55;
+  --color-coral-hover: #ff7a66;
+  --color-brand-black: #050608;
+  --color-brand-white: #ffffff;
+  --color-brand-bg-light: #f2f2f4;
+  --color-brand-border: #e1e2e6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--nv-paper);
+  color: var(--nv-ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--nv-paper);
+  color: var(--nv-ink);
+  overflow-x: hidden;
+  transition: background-color 0.25s var(--nv-ease), color 0.25s var(--nv-ease);
+}
+
+::selection {
+  background-color: var(--nv-accent);
+  color: #ffffff;
+}
+
+/* Fluid Typography Helpers matching architectural editorial scale */
+.nv-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.nv-hero-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 112px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.nv-hero-closing {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 5.1vw, 104px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.nv-statement {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 66px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.nv-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 3.3vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.nv-service-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.7vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.nv-service-desc {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(17px, 1.75vw, 30px);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+.nv-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nv-muted);
+}
+
+.nv-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--nv-pad);
+}
+
+/* Inline sector underline animation */
+.nv-inline-link {
+  position: relative;
+  display: inline-block;
+  color: var(--nv-ink);
+  text-decoration: none;
+  cursor: none;
+}
+
+.nv-inline-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.06em;
+  height: 1px;
+  background-color: var(--nv-ink);
+  transform-origin: center bottom;
+  transition: transform 0.22s var(--nv-ease), background-color 0.22s var(--nv-ease);
+}
+
+.nv-inline-link:hover::after,
+.nv-inline-link:focus-visible::after {
+  transform: scaleY(2.2);
+  background-color: var(--nv-accent);
+}
+
+/* Custom hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--nv-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--nv-line);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nv-accent);
+}
+
+@media (max-width: 720px) {
+  :root,
+  html[data-nv-theme="light"],
+  html[data-nv-theme="dark"] {
+    --nv-pad: 16px;
+  }
+  .nv-hero-h1 {
+    font-size: clamp(30px, 8.6vw, 52px);
+  }
+  .nv-inline-link {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

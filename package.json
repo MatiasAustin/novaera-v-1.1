@@ -1,0 +1,43 @@
+{
+  "name": "novaera-platform",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "clean": "rm -rf .next out dist",
+    "lint": "tsc --noEmit",
+    "ping:supabase": "node scripts/ping-supabase.mjs"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^6.9.6",
+    "@hookform/resolvers": "^3.10.0",
+    "@supabase/supabase-js": "^2.48.1",
+    "@types/three": "^0.187.0",
+    "canvas-confetti": "^1.9.3",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.475.0",
+    "motion": "^12.23.24",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "recharts": "^2.15.1",
+    "resend": "^4.1.1",
+    "tailwind-merge": "^2.6.0",
+    "three": "^0.187.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/canvas-confetti": "^1.6.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3"
+  }
+}

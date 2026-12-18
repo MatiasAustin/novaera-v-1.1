@@ -1,0 +1,6 @@
+{
+  "name": "NOVAERA",
+  "description": "Premium modern growth agency helping brands scale through content systems, performance marketing, and digital infrastructure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

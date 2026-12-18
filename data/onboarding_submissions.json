@@ -1,0 +1,191 @@
+[
+  {
+    "id": "sub-dearlencia-01",
+    "clientName": "Dearlencia Founder",
+    "company": "Dearlencia",
+    "email": "hello@dearlencia.com",
+    "phone": "+65 8123 4567",
+    "service": "New E-commerce Website",
+    "status": "In Review",
+    "assignedProject": "Dearlencia E-commerce Build",
+    "createdAt": "2026-09-17T10:00:00.000Z",
+    "updatedAt": "2026-09-17T14:30:00.000Z",
+    "resumeToken": "dearlencia-token-2026",
+    "declarationAccuracy": true,
+    "declarationScope": true,
+    "answers": {
+      "businessName": "Dearlencia",
+      "businessEmail": "hello@dearlencia.com",
+      "businessPhone": "+65 8123 4567",
+      "businessCity": "Singapore",
+      "businessCountry": "Singapore",
+      "industry": "Fashion & Lifestyle E-commerce",
+      "businessDescription": "Premium, aesthetic, and conversion-focused e-commerce brand targeting women who value aesthetic, practicality, and quality.",
+      "currentWebsiteUrl": "",
+      "primaryAction": "Product Purchases & Discovery",
+      "primaryGoals": [
+        "Build a premium, aesthetic, and conversion-focused e-commerce website designed to support product discovery and purchases.",
+        "Establish elevated digital flagship brand presence in Singapore and regional markets."
+      ],
+      "primaryCustomer": "Women aged approximately 22\u201350 who value aesthetic, practicality, and quality.",
+      "customerType": "B2C",
+      "pricePositioning": "Premium & Accessible Luxury",
+      "customerLocations": [
+        "Singapore",
+        "Southeast Asia"
+      ],
+      "brandPersonality": [
+        "Effortless",
+        "Timeless",
+        "Premium",
+        "Aesthetic",
+        "Practical"
+      ],
+      "hasBrandGuidelines": "In Progress (Assets ready)",
+      "avoidStyles": "No loud neon colors, no cheap cluttered design, no aggressive popups",
+      "requiredPages": [
+        "Home",
+        "Shop / Catalog",
+        "Product Detail",
+        "About Dearlencia",
+        "Cart & Checkout",
+        "Contact",
+        "FAQ & Shipping Policies"
+      ],
+      "hasExistingStructure": "New Build",
+      "assetAvailability": {
+        "Brand Logo & Marks": "Available",
+        "Product Catalog & Specs": "Available",
+        "High-res Product Imagery": "Available",
+        "Website Copy & Text": "Will provide later",
+        "Domain & DNS Access": "Available"
+      },
+      "hasWebsiteCopy": "Partially drafted / Will provide with NOVAERA guidance",
+      "features": [
+        "E-commerce Functionality",
+        "Product Catalogue",
+        "Online Payment Integration",
+        "Shipping Configuration",
+        "Analytics & Tracking",
+        "Social Media Integration",
+        "Newsletter / Email Functionality",
+        "Customer Account Functionality",
+        "Product & Content Management"
+      ],
+      "ecommerceProductCount": "20\u201350 Initial SKUs",
+      "ecommercePaymentProvider": "Stripe / PayNow / Credit Cards",
+      "ecommerceShippingRequirements": "Singapore Local & Regional Express",
+      "competitors": [
+        {
+          "url": "ezie.me",
+          "like": "Clean typography, effortless aesthetic, seamless checkout experience",
+          "dislike": "Mobile banner crop issues"
+        }
+      ],
+      "designReferences": [
+        "https://ezie.me"
+      ],
+      "benchmarkWebsites": "ezie.me",
+      "primaryKeywords": [
+        "premium lifestyle brand Singapore",
+        "aesthetic women fashion Singapore",
+        "Dearlencia"
+      ],
+      "targetLocations": [
+        "Singapore"
+      ],
+      "currentlyRanksOnGoogle": "No (New Launch)",
+      "usesGoogleSearchConsole": "Need NOVAERA to set up",
+      "desiredLaunchDate": "First week of November",
+      "projectPriority": "High Priority",
+      "primaryContactName": "Dearlencia Founder",
+      "primaryContactEmail": "hello@dearlencia.com",
+      "primaryContactPhone": "+65 8123 4567",
+      "primaryContactRole": "Founder & Creative Director",
+      "decisionMakerName": "Dearlencia Founder",
+      "decisionMakerEmail": "hello@dearlencia.com",
+      "decisionMakerRole": "Founder",
+      "approverName": "Dearlencia Founder",
+      "approverEmail": "hello@dearlencia.com",
+      "feedbackProcess": "Consolidated WhatsApp & Email reviews"
+    },
+    "uploadedFiles": [
+      {
+        "id": "file-1",
+        "name": "Dearlencia_Moodboard.pdf",
+        "url": "/uploads/onboarding/Dearlencia_Moodboard.pdf",
+        "size": 245000,
+        "type": "application/pdf",
+        "category": "Brand Asset"
+      }
+    ],
+    "notes": [
+      {
+        "id": "note-1",
+        "submissionId": "sub-dearlencia-01",
+        "author": "Alex Rivers",
+        "role": "Operational Strategy Lead",
+        "content": "Agreement generated and aligned with Dearlencia. Development fee set at IDR 20,000,000 (~SGD 1,439). Maintenance 3 months free followed by IDR 1,500,000/mo active rate.",
+        "createdAt": "2026-09-17T14:30:00.000Z"
+      }
+    ],
+    "statusHistory": [
+      {
+        "id": "hist-1",
+        "submissionId": "sub-dearlencia-01",
+        "fromStatus": "New",
+        "toStatus": "In Review",
+        "author": "Alex Rivers",
+        "note": "Initial review completed and onboarding agreement terms prepared.",
+        "timestamp": "2026-09-17T11:00:00.000Z"
+      }
+    ],
+    "clarificationRequests": [],
+    "agreementConfig": {
+      "docRef": "NE-OB-2026-DEAR",
+      "developmentFeeIdr": 20000000,
+      "developmentFeeSgd": 1439,
+      "exchangeRate": 13900,
+      "maintenanceFeeStandardIdr": 3000000,
+      "maintenanceFeeDiscountIdr": 1500000,
+      "maintenanceFeeDiscountSgd": 108,
+      "complimentaryMonths": 3,
+      "targetLaunchDate": "First week of November",
+      "referenceWebsite": "ezie.me",
+      "brandDirection": [
+        "Effortless",
+        "Timeless",
+        "Premium",
+        "Aesthetic",
+        "Practical"
+      ],
+      "visualStandards": [
+        "Clean and refined aesthetic",
+        "No neon colors \u2014 restrained neutral palette",
+        "Strong emphasis on product presentation and usability"
+      ],
+      "features": [
+        "E-commerce Functionality",
+        "Product Catalogue",
+        "Online Payment Integration",
+        "Shipping Configuration",
+        "Analytics & Tracking",
+        "Social Media Integration",
+        "Newsletter / Email Functionality",
+        "Customer Account Functionality",
+        "Product & Content Management"
+      ],
+      "clientBrand": "Dearlencia",
+      "clientLocation": "Singapore",
+      "clientContactName": "Dearlencia Founder",
+      "clientEmail": "hello@dearlencia.com",
+      "clientPhone": "+65 8123 4567",
+      "currentWebsite": "None",
+      "primaryGoal": "Build a premium, aesthetic, and conversion-focused e-commerce website designed to support product discovery and purchases.",
+      "targetAudience": "Women aged approximately 22\u201350 who value aesthetic, practicality, and quality.",
+      "projectType": "New E-commerce Website",
+      "notes": "Exclusive active client maintenance rate applied.",
+      "updatedAt": "2026-09-17T14:30:00.000Z"
+    }
+  }
+]
