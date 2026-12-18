@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { useCurrency } from "@/components/CurrencyContext";
+import { useServiceCart } from "@/components/ServiceCartContext";
 import {
   PACKAGES,
   A_LA_CARTE_SERVICES,
@@ -14,6 +15,8 @@ import { CrosshairCta } from "@/components/home/CrosshairCta";
 
 export default function PricingPage() {
   const { currency, setCurrency } = useCurrency();
+  const { toggleItem, addItem, hasItem } = useServiceCart();
+  const router = useRouter();
 
   return (
     <div
@@ -87,102 +90,143 @@ export default function PricingPage() {
                 borderLeft: "1px solid var(--nv-line)",
               }}
             >
-              {PACKAGES.map((pkg) => (
-                <div
-                  key={pkg.id}
-                  className="p-8 sm:p-10 flex flex-col justify-between gap-8"
-                  style={{
-                    backgroundColor: pkg.featured
-                      ? "var(--nv-surface)"
-                      : "var(--nv-paper)",
-                    borderRight: "1px solid var(--nv-line)",
-                    borderBottom: "1px solid var(--nv-line)",
-                    borderTop: pkg.featured
-                      ? "2px solid var(--nv-accent)"
-                      : "none",
-                  }}
-                >
-                  <div className="space-y-5">
-                    <div>
-                      <div className="nv-eyebrow mb-1.5">
-                        {pkg.featured ? "Recommended · " : ""}
-                        {pkg.tagline}
-                      </div>
-                      <h2
-                        className="nv-display text-[30px] m-0"
-                        style={{ color: "var(--nv-ink)" }}
-                      >
-                        {pkg.name}
-                      </h2>
-                      <p
-                        className="m-0 mt-2 text-[14px]"
-                        style={{ color: "var(--nv-muted)" }}
-                      >
-                        {pkg.bestFor}
-                      </p>
-                    </div>
-
-                    <div
-                      className="py-4 flex items-baseline gap-2"
-                      style={{
-                        borderTop: "1px solid var(--nv-line)",
-                        borderBottom: "1px solid var(--nv-line)",
-                      }}
-                    >
-                      <span
-                        className="nv-display text-[34px]"
-                        style={{ color: "var(--nv-ink)" }}
-                      >
-                        {formatPrice(pkg.priceIDR, currency)}
-                      </span>
-                      <span
-                        className="font-mono text-[13px]"
-                        style={{ color: "var(--nv-muted)" }}
-                      >
-                        / month
-                      </span>
-                    </div>
-
-                    <ul className="list-none p-0 m-0 space-y-2.5 text-[14px]">
-                      {pkg.includedDeliverables.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5"
+              {PACKAGES.map((pkg) => {
+                const id = `pkg-${pkg.id}`;
+                const inCart = hasItem(id);
+                return (
+                  <div
+                    key={pkg.id}
+                    className="p-8 sm:p-10 flex flex-col justify-between gap-8"
+                    style={{
+                      backgroundColor: pkg.featured
+                        ? "var(--nv-surface)"
+                        : "var(--nv-paper)",
+                      borderRight: "1px solid var(--nv-line)",
+                      borderBottom: "1px solid var(--nv-line)",
+                      borderTop: pkg.featured
+                        ? "2px solid var(--nv-accent)"
+                        : "none",
+                    }}
+                  >
+                    <div className="space-y-5">
+                      <div>
+                        <div className="nv-eyebrow mb-1.5">
+                          {pkg.featured ? "Recommended · " : ""}
+                          {pkg.tagline}
+                        </div>
+                        <h2
+                          className="nv-display text-[30px] m-0"
                           style={{ color: "var(--nv-ink)" }}
                         >
-                          <span style={{ color: "var(--nv-violet)" }}>—</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                          {pkg.name}
+                        </h2>
+                        <p
+                          className="m-0 mt-2 text-[14px]"
+                          style={{ color: "var(--nv-muted)" }}
+                        >
+                          {pkg.bestFor}
+                        </p>
+                      </div>
 
-                  <div className="space-y-3">
-                    <Link
-                      href={`/contact?package=${encodeURIComponent(pkg.name)}`}
-                      className="flex items-center justify-between px-6 h-[52px] text-[14px] font-medium no-underline transition-colors"
-                      style={{
-                        backgroundColor: pkg.featured
-                          ? "var(--nv-accent)"
-                          : "transparent",
-                        color: pkg.featured ? "#F4F2EE" : "var(--nv-ink)",
-                        border: pkg.featured
-                          ? "1px solid var(--nv-accent)"
-                          : "1px solid var(--nv-line)",
-                      }}
-                    >
-                      <span>{pkg.ctaText}</span>
-                      <span>→</span>
-                    </Link>
-                    <div
-                      className="text-[11px] font-mono uppercase tracking-[0.06em]"
-                      style={{ color: "var(--nv-muted)" }}
-                    >
-                      Minimum engagement: 3 months
+                      <div
+                        className="py-4 flex items-baseline gap-2"
+                        style={{
+                          borderTop: "1px solid var(--nv-line)",
+                          borderBottom: "1px solid var(--nv-line)",
+                        }}
+                      >
+                        <span
+                          className="nv-display text-[34px]"
+                          style={{ color: "var(--nv-ink)" }}
+                        >
+                          {formatPrice(pkg.priceIDR, currency)}
+                        </span>
+                        <span
+                          className="font-mono text-[13px]"
+                          style={{ color: "var(--nv-muted)" }}
+                        >
+                          / month
+                        </span>
+                      </div>
+
+                      <ul className="list-none p-0 m-0 space-y-2.5 text-[14px]">
+                        {pkg.includedDeliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5"
+                            style={{ color: "var(--nv-ink)" }}
+                          >
+                            <span style={{ color: "var(--nv-violet)" }}>—</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            toggleItem({
+                              id,
+                              name: pkg.name,
+                              category: "Retainer Package",
+                              priceIDR: pkg.priceIDR,
+                              billing: "Monthly",
+                            })
+                          }
+                          className="grow h-[50px] px-5 text-[14px] font-medium cursor-pointer transition-colors"
+                          style={{
+                            backgroundColor:
+                              inCart || pkg.featured
+                                ? "var(--nv-accent)"
+                                : "transparent",
+                            color:
+                              inCart || pkg.featured
+                                ? "#F4F2EE"
+                                : "var(--nv-ink)",
+                            border:
+                              inCart || pkg.featured
+                                ? "1px solid var(--nv-accent)"
+                                : "1px solid var(--nv-line)",
+                          }}
+                        >
+                          {inCart ? "✓ Selected in Scope" : `+ Add ${pkg.name}`}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            addItem({
+                              id,
+                              name: pkg.name,
+                              category: "Retainer Package",
+                              priceIDR: pkg.priceIDR,
+                              billing: "Monthly",
+                            });
+                            router.push("/contact");
+                          }}
+                          className="h-[50px] px-5 text-[14px] font-medium cursor-pointer"
+                          style={{
+                            backgroundColor: "var(--nv-surface-2)",
+                            color: "var(--nv-ink)",
+                            border: "1px solid var(--nv-line)",
+                          }}
+                        >
+                          Book →
+                        </button>
+                      </div>
+                      <div
+                        className="text-[11px] font-mono uppercase tracking-[0.06em]"
+                        style={{ color: "var(--nv-muted)" }}
+                      >
+                        Minimum engagement: 3 months
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -199,50 +243,95 @@ export default function PricingPage() {
             </h2>
 
             <div style={{ borderTop: "1px solid var(--nv-line)" }}>
-              {A_LA_CARTE_SERVICES.map((item) => (
-                <div
-                  key={item.id}
-                  className="grid grid-cols-1 md:grid-cols-[150px_1fr_200px_auto] items-center gap-4 py-6 px-3 transition-colors hover:bg-[var(--nv-surface)]"
-                  style={{ borderBottom: "1px solid var(--nv-line)" }}
-                >
-                  <span className="nv-eyebrow">{item.category}</span>
-                  <div>
-                    <div
-                      className="nv-display text-[22px]"
-                      style={{ color: "var(--nv-ink)" }}
-                    >
-                      {item.name}
-                    </div>
-                    <p
-                      className="m-0 mt-1 text-[14px]"
-                      style={{ color: "var(--nv-muted)" }}
-                    >
-                      {item.shortDescription}
-                    </p>
-                  </div>
-                  <div className="md:text-right">
-                    <div
-                      className="nv-display text-[22px]"
-                      style={{ color: "var(--nv-ink)" }}
-                    >
-                      {formatPrice(item.priceIDR, currency)}
-                    </div>
-                    <div
-                      className="font-mono text-[11px] uppercase"
-                      style={{ color: "var(--nv-muted)" }}
-                    >
-                      {item.billingType}
-                    </div>
-                  </div>
-                  <Link
-                    href={`/contact?scope=${encodeURIComponent(item.name)}`}
-                    className="text-[13px] font-medium no-underline hover:text-[var(--nv-violet)]"
-                    style={{ color: "var(--nv-ink)" }}
+              {A_LA_CARTE_SERVICES.map((item) => {
+                const id = `srv-${item.id}`;
+                const inCart = hasItem(id);
+                return (
+                  <div
+                    key={item.id}
+                    className="grid grid-cols-1 md:grid-cols-[140px_1fr_190px_auto] items-center gap-4 py-6 px-3 transition-colors hover:bg-[var(--nv-surface)]"
+                    style={{ borderBottom: "1px solid var(--nv-line)" }}
                   >
-                    Start →
-                  </Link>
-                </div>
-              ))}
+                    <span className="nv-eyebrow">{item.category}</span>
+                    <div>
+                      <div
+                        className="nv-display text-[22px]"
+                        style={{ color: "var(--nv-ink)" }}
+                      >
+                        {item.name}
+                      </div>
+                      <p
+                        className="m-0 mt-1 text-[14px]"
+                        style={{ color: "var(--nv-muted)" }}
+                      >
+                        {item.shortDescription}
+                      </p>
+                    </div>
+                    <div className="md:text-right">
+                      <div
+                        className="nv-display text-[22px]"
+                        style={{ color: "var(--nv-ink)" }}
+                      >
+                        {formatPrice(item.priceIDR, currency)}
+                      </div>
+                      <div
+                        className="font-mono text-[11px] uppercase"
+                        style={{ color: "var(--nv-muted)" }}
+                      >
+                        {item.billingType}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          toggleItem({
+                            id,
+                            name: item.name,
+                            category: item.category.toUpperCase(),
+                            priceIDR: item.priceIDR,
+                            billing: item.billingType,
+                          })
+                        }
+                        className="px-4 h-[38px] text-[12px] font-mono uppercase tracking-[0.06em] cursor-pointer transition-colors"
+                        style={{
+                          backgroundColor: inCart
+                            ? "var(--nv-accent)"
+                            : "transparent",
+                          color: inCart ? "#F4F2EE" : "var(--nv-ink)",
+                          border: inCart
+                            ? "1px solid var(--nv-accent)"
+                            : "1px solid var(--nv-line)",
+                        }}
+                      >
+                        {inCart ? "✓ Added" : "+ Add"}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          addItem({
+                            id,
+                            name: item.name,
+                            category: item.category.toUpperCase(),
+                            priceIDR: item.priceIDR,
+                            billing: item.billingType,
+                          });
+                          router.push("/contact");
+                        }}
+                        className="px-4 h-[38px] text-[12px] font-mono uppercase tracking-[0.06em] cursor-pointer"
+                        style={{
+                          backgroundColor: "var(--nv-surface-2)",
+                          color: "var(--nv-ink)",
+                          border: "1px solid var(--nv-line)",
+                        }}
+                      >
+                        Book →
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

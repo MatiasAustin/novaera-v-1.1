@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { NovaeraLogo } from "./NovaeraLogo";
 import { useTheme } from "./ThemeContext";
 import { useSiteContent } from "./SiteContentContext";
+import { useServiceCart } from "./ServiceCartContext";
 
 interface NavigationProps {
   onOpenAudit?: () => void;
@@ -15,9 +16,9 @@ interface NavigationProps {
 const COMPANY_LINKS = [
   { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Case studies", href: "/case-studies" },
-  { label: "MCP Studio", href: "/mcp" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -27,6 +28,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const { content } = useSiteContent();
+  const { count: cartCount } = useServiceCart();
 
   const [announceDismissed, setAnnounceDismissed] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
@@ -325,12 +327,23 @@ export const Navigation: React.FC<NavigationProps> = ({
           <Link
             href="/contact"
             id="desktop-nav-cta"
-            className="flex items-center justify-center px-8 text-[15px] font-medium tracking-[-0.01em] no-underline transition-colors duration-200 bg-[var(--nv-ink)] text-[var(--nv-paper)] hover:bg-[var(--nv-accent)] hover:text-white"
+            className="flex items-center justify-center gap-2.5 px-8 text-[15px] font-medium tracking-[-0.01em] no-underline transition-colors duration-200 bg-[var(--nv-accent)] text-[#F4F2EE] hover:bg-[var(--nv-accent-hover)]"
             style={{
               borderLeft: "1px solid var(--nv-line)",
             }}
           >
-            Start a project
+            <span>Start a project</span>
+            {cartCount > 0 && (
+              <span
+                className="px-1.5 py-0.5 text-[11px] font-mono leading-none"
+                style={{
+                  backgroundColor: "var(--nv-crimson)",
+                  color: "#F4F2EE",
+                }}
+              >
+                {cartCount}
+              </span>
+            )}
           </Link>
         </div>
 

@@ -164,7 +164,7 @@ export default function LabPage() {
             </Link>
 
             <Link
-              href="/mcp"
+              href="/portfolio"
               className="group p-10 no-underline transition-colors hover:bg-[var(--nv-surface)] flex flex-col justify-between gap-8"
               style={{
                 borderRight: "1px solid var(--nv-line)",
@@ -172,23 +172,23 @@ export default function LabPage() {
               }}
             >
               <div>
-                <div className="nv-eyebrow mb-3">Experiment 03 · Agentic CMS</div>
+                <div className="nv-eyebrow mb-3">Archive · 54+ Visual Exhibits</div>
                 <h3
-                  className="nv-display text-[32px] m-0 mb-3 group-hover:text-[var(--nv-accent)] transition-colors"
+                  className="nv-display text-[32px] m-0 mb-3 group-hover:text-[var(--nv-violet)] transition-colors"
                   style={{ color: "var(--nv-ink)" }}
                 >
-                  Novaera MCP Content Server
+                  Complete Brand Systems Archive
                 </h3>
                 <p
                   className="m-0 text-[15px] leading-relaxed"
                   style={{ color: "var(--nv-muted)" }}
                 >
-                  Update logos, favicons, OG images, case studies, and copy
-                  directly via Model Context Protocol without manual uploads.
+                  Inspect every identity kit, packaging system, storefront UI,
+                  and growth architecture built for our clients.
                 </p>
               </div>
               <span className="text-[14px] font-medium" style={{ color: "var(--nv-ink)" }}>
-                Open MCP Studio →
+                Explore Portfolio Archive →
               </span>
             </Link>
           </div>

@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { OrbitalHero } from "@/components/home/OrbitalHero";
 import { ScrollStatement } from "@/components/home/ScrollStatement";
 import { ServicesTable } from "@/components/home/ServicesTable";
+import { JumpToGrid } from "@/components/home/JumpToGrid";
 import { SelectedWorkGrid } from "@/components/home/SelectedWorkGrid";
 import { NovaeraPricingFlow } from "@/components/home/NovaeraPricingFlow";
 import { RoadmapAndReviews } from "@/components/home/RoadmapAndReviews";
@@ -20,25 +21,28 @@ export default function HomePage() {
       <Navigation />
 
       <main className="grow">
-        {/* 1. Original NOVAERA Cosmic Orbital Horizon Hero */}
+        {/* 1. Futuristic 230vh Sticky Cosmic Orbital Hero (Crosshair + Spotlight + Game of Life + 3-Phase Scroll) */}
         <OrbitalHero />
 
-        {/* 2. Why Systems > Content Scroll-Scrub Statement */}
+        {/* 2. Scroll-Scrub Editorial Statement with Sector Cursor Links */}
         <ScrollStatement />
 
-        {/* 3. 4-Pillar Growth Framework with Generative Canvas Peek */}
+        {/* 3. 4-Pillar Growth Framework with 156x156 Generative Canvas Cursor Peek */}
         <ServicesTable />
 
-        {/* 4. Unified Portfolio & Case Studies Showcase (50+ Real Exhibits) */}
+        {/* 4. Asymmetric 2x2 Pixel-Dissolve "Jump to" Canvas Grid */}
+        <JumpToGrid />
+
+        {/* 5. Unified Portfolio & Case Studies Showcase with Interactive Brand Universes */}
         <SelectedWorkGrid />
 
-        {/* 5. Modular Entry Services & Growth Retainers (IDR / SGD / USD) */}
+        {/* 6. Interactive Modular Entry Services & Retainers (with Service Scope Cart) */}
         <NovaeraPricingFlow />
 
-        {/* 6. 90-Day Operating Roadmap & Founder Reviews */}
+        {/* 7. 90-Day Operating Roadmap & Founder Reviews */}
         <RoadmapAndReviews />
 
-        {/* 7. Full-Bleed Cosmic Orbital Final CTA */}
+        {/* 8. Full-Bleed Interactive Crosshair & Orbital Final CTA */}
         <CrosshairCta />
       </main>
 

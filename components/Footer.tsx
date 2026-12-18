@@ -127,15 +127,6 @@ export const Footer: React.FC = () => {
                     Novaera 3D World
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/mcp"
-                    className="no-underline hover:text-[var(--nv-ink)] transition-colors"
-                    style={{ color: "var(--nv-muted)" }}
-                  >
-                    MCP Content Studio
-                  </Link>
-                </li>
               </ul>
             </div>
 
@@ -207,18 +198,11 @@ export const Footer: React.FC = () => {
             Terms
           </Link>
           <Link
-            href="/mcp"
+            href="/contact"
             className="no-underline hover:text-[var(--nv-ink)] transition-colors"
             style={{ color: "var(--nv-muted)" }}
           >
-            MCP Studio
-          </Link>
-          <Link
-            href="/admin"
-            className="no-underline hover:text-[var(--nv-ink)] transition-colors"
-            style={{ color: "var(--nv-muted)" }}
-          >
-            Admin
+            Contact
           </Link>
           <button
             type="button"

@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import { ThemeProvider } from "@/components/ThemeContext";
 import { SiteContentProvider } from "@/components/SiteContentContext";
+import { ServiceCartProvider } from "@/components/ServiceCartContext";
 import { readSiteContent } from "@/lib/site-content-server";
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://novaera.sg";
@@ -20,17 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: content.brandName,
     icons: {
       icon: [
-        {
-          url: content.assets.favicon || "/brand/favicon-dark.png",
-          type: "image/png",
-        },
+        { url: "/favicon.ico?v=3", sizes: "any" },
+        { url: "/brand/favicon-dark.png?v=3", type: "image/png" },
       ],
-      apple: [
-        {
-          url: content.assets.appleTouchIcon || "/brand/favicon-dark.png",
-          sizes: "180x180",
-        },
-      ],
+      shortcut: "/favicon.ico?v=3",
+      apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180" }],
     },
     openGraph: {
       title: `${content.brandName} | ${content.tagline}`,
@@ -64,6 +59,9 @@ export default async function RootLayout({
     <html lang="en" data-nv-theme="dark" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#1B1919" />
+        <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+        <link rel="icon" type="image/png" href="/brand/favicon-dark.png?v=3" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -79,7 +77,9 @@ export default async function RootLayout({
         <ThemeProvider>
           <SiteContentProvider initialContent={initialContent}>
             <CurrencyProvider>
-              <ConditionalClerkProvider>{children}</ConditionalClerkProvider>
+              <ServiceCartProvider>
+                <ConditionalClerkProvider>{children}</ConditionalClerkProvider>
+              </ServiceCartProvider>
             </CurrencyProvider>
           </SiteContentProvider>
         </ThemeProvider>

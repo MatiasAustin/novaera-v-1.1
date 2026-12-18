@@ -8,6 +8,7 @@ import {
   listManagedAssets,
 } from "@/lib/site-content-server";
 import { PortfolioProject } from "@/lib/site-content";
+import { ADMIN_COOKIE_NAME, verifyAdminSessionToken } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -210,10 +211,23 @@ const MCP_TOOLS = [
 ];
 
 function checkAuth(req: NextRequest): boolean {
+  // 1. Allow authenticated Admin dashboard sessions
+  const adminToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
+  if (verifyAdminSessionToken(adminToken)) return true;
+
+  // 2. Allow external MCP clients with valid Bearer token
   const apiKey = process.env.NOVAERA_MCP_API_KEY;
-  if (!apiKey) return true;
-  const auth = req.headers.get("authorization") || "";
-  return auth === `Bearer ${apiKey}`;
+  if (apiKey) {
+    const auth = req.headers.get("authorization") || "";
+    if (auth === `Bearer ${apiKey}`) return true;
+  }
+
+  // 3. In local development without an API key configured, allow localhost CLI bridge
+  if (process.env.NODE_ENV !== "production" && !apiKey) {
+    return true;
+  }
+
+  return false;
 }
 
 async function executeTool(

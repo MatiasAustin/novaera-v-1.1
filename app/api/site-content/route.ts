@@ -1,7 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readSiteContent, writeSiteContent } from "@/lib/site-content-server";
+import { ADMIN_COOKIE_NAME, verifyAdminSessionToken } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
+
+function isAuthorized(req: NextRequest): boolean {
+  const adminToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
+  if (verifyAdminSessionToken(adminToken)) return true;
+
+  const apiKey = process.env.NOVAERA_MCP_API_KEY;
+  if (apiKey) {
+    const auth = req.headers.get("authorization") || "";
+    if (auth === `Bearer ${apiKey}`) return true;
+  }
+
+  return process.env.NODE_ENV !== "production" && !apiKey;
+}
 
 export async function GET() {
   const content = await readSiteContent();
@@ -11,12 +25,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
-  const apiKey = process.env.NOVAERA_MCP_API_KEY;
-  if (apiKey) {
-    const auth = req.headers.get("authorization") || "";
-    if (auth !== `Bearer ${apiKey}`) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
