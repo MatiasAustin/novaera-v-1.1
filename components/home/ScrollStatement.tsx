@@ -3,15 +3,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSiteContent } from "@/components/SiteContentContext";
+import { useLanguage } from "@/components/LanguageContext";
 
 /**
- * Scroll-driven editorial statement matching thebranx.com:
+ * Scroll-driven editorial statement:
  * - 165vh tall container with 100vh sticky viewport
  * - Word-by-word scroll scrub from muted/blurred to crisp full ink
- * - Interactive inline sector links with floating 44x44px Coral arrow cursor badge
+ * - Interactive inline sector links with floating 44x44px arrow cursor badge
  */
 export const ScrollStatement: React.FC = () => {
   const { content } = useSiteContent();
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [cursor, setCursor] = useState({ active: false, x: 0, y: 0 });
@@ -34,13 +36,12 @@ export const ScrollStatement: React.FC = () => {
     };
   }, []);
 
-  // Flatten statement into ordered tokens for smooth scrub reveal
   type Token =
     | { kind: "word"; text: string }
     | { kind: "sector"; label: string; slug: string; trailingComma: boolean };
 
   const tokens: Token[] = [];
-  content.statement.prefix
+  t.statement.prefix
     .split(" ")
     .filter(Boolean)
     .forEach((w) => tokens.push({ kind: "word", text: w }));
@@ -54,7 +55,7 @@ export const ScrollStatement: React.FC = () => {
     });
   });
 
-  content.statement.suffix
+  t.statement.suffix
     .split(" ")
     .filter(Boolean)
     .forEach((w) => tokens.push({ kind: "word", text: w }));
@@ -88,7 +89,7 @@ export const ScrollStatement: React.FC = () => {
 
       <div className="sticky top-0 h-screen flex items-center">
         <div className="nv-wrap">
-          <div className="nv-eyebrow mb-8">Built for compounding growth</div>
+          <div className="nv-eyebrow mb-8">{t.statement.eyebrow}</div>
           <p className="nv-statement m-0 max-w-[1220px]">
             {tokens.map((tok, i) => {
               const threshold = i / Math.max(1, tokens.length);

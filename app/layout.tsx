@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import { ThemeProvider } from "@/components/ThemeContext";
+import { LanguageProvider } from "@/components/LanguageContext";
 import { SiteContentProvider } from "@/components/SiteContentContext";
 import { ServiceCartProvider } from "@/components/ServiceCartContext";
 import { readSiteContent } from "@/lib/site-content-server";
+import { Locale } from "@/lib/i18n";
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://novaera.sg";
 
@@ -48,15 +51,45 @@ function ConditionalClerkProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * Geo-IP locale resolution:
+ * 1. Explicit user preference cookie ("nv-lang")
+ * 2. Vercel/Cloudflare Geo-IP country header:
+ *    - "ID" (Indonesia) -> "id"
+ *    - "SG" (Singapore) or all other countries -> "en" (100% pure English)
+ */
+async function resolveInitialLocale(): Promise<Locale> {
+  try {
+    const cookieStore = await cookies();
+    const saved = cookieStore.get("nv-lang")?.value;
+    if (saved === "en" || saved === "id") return saved;
+
+    const hdrs = await headers();
+    const country = (
+      hdrs.get("x-vercel-ip-country") ||
+      hdrs.get("cf-ipcountry") ||
+      ""
+    ).toUpperCase();
+
+    if (country === "ID") return "id";
+    return "en";
+  } catch {
+    return "en";
+  }
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialContent = await readSiteContent();
+  const [initialContent, initialLocale] = await Promise.all([
+    readSiteContent(),
+    resolveInitialLocale(),
+  ]);
 
   return (
-    <html lang="en" data-nv-theme="dark" suppressHydrationWarning>
+    <html lang={initialLocale} data-nv-theme="dark" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#1B1919" />
         <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
@@ -75,13 +108,15 @@ export default async function RootLayout({
       </head>
       <body className="antialiased min-h-screen flex flex-col">
         <ThemeProvider>
-          <SiteContentProvider initialContent={initialContent}>
-            <CurrencyProvider>
-              <ServiceCartProvider>
-                <ConditionalClerkProvider>{children}</ConditionalClerkProvider>
-              </ServiceCartProvider>
-            </CurrencyProvider>
-          </SiteContentProvider>
+          <LanguageProvider initialLocale={initialLocale}>
+            <SiteContentProvider initialContent={initialContent}>
+              <CurrencyProvider>
+                <ServiceCartProvider>
+                  <ConditionalClerkProvider>{children}</ConditionalClerkProvider>
+                </ServiceCartProvider>
+              </CurrencyProvider>
+            </SiteContentProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

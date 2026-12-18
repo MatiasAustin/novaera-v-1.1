@@ -2,18 +2,18 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { useSiteContent } from "@/components/SiteContentContext";
 import { useTheme } from "@/components/ThemeContext";
+import { useLanguage } from "@/components/LanguageContext";
 
 /**
- * Full-bleed final interactive crosshair CTA matching thebranx.com:
- * - min-height: 78vh
+ * Full-bleed final interactive crosshair CTA:
+ * - min-height: 76vh
  * - Interactive crosshair + radial dot-matrix canvas tracking pointer
- * - Centered Marcellus headline + sharp Coral button inverting on hover
+ * - Centered headline + sharp Cosmic Indigo button
  */
 export const CrosshairCta: React.FC = () => {
-  const { content } = useSiteContent();
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef({ x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 });
 
@@ -121,14 +121,14 @@ export const CrosshairCta: React.FC = () => {
 
       <div className="relative z-10 text-center max-w-[920px] flex flex-col items-center gap-10">
         <h2 className="nv-hero-closing m-0" style={{ color: "var(--nv-ink)" }}>
-          {content.finalCta.headline}
+          {t.cta.headline}
         </h2>
 
         <Link
-          href={content.finalCta.buttonHref}
-          className="inline-flex items-center gap-3 px-9 h-[58px] text-[16px] font-medium no-underline transition-colors duration-200 bg-[var(--nv-accent)] text-white border border-[var(--nv-accent)] hover:bg-[var(--nv-paper)] hover:text-[var(--nv-accent)]"
+          href="/contact"
+          className="inline-flex items-center gap-3 px-9 h-[58px] text-[16px] font-medium no-underline transition-colors duration-200 bg-[var(--nv-accent)] text-[#F4F2EE] border border-[var(--nv-accent)] hover:bg-[var(--nv-accent-hover)]"
         >
-          <span>{content.finalCta.buttonLabel}</span>
+          <span>{t.cta.button}</span>
           <span>→</span>
         </Link>
       </div>

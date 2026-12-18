@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "./LanguageContext";
 
 export interface SelectedServiceItem {
   id: string;
@@ -41,6 +42,7 @@ export function ServiceCartProvider({
 }) {
   const [items, setItems] = useState<SelectedServiceItem[]>([]);
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   useEffect(() => {
     try {
@@ -130,7 +132,7 @@ export function ServiceCartProvider({
             </span>
             <div className="text-[13px] leading-tight">
               <div className="font-medium" style={{ color: "var(--nv-ink)" }}>
-                Selected Scope
+                {t.cart.selectedScope}
               </div>
               <div
                 className="text-[11px] font-mono truncate max-w-[160px]"
@@ -145,7 +147,7 @@ export function ServiceCartProvider({
             href="/contact"
             className="px-5 flex items-center text-[13px] font-medium no-underline text-[#F4F2EE] transition-colors bg-[var(--nv-accent)] hover:bg-[var(--nv-accent-hover)]"
           >
-            Book Scope →
+            {t.cart.bookScope}
           </Link>
         </div>
       )}

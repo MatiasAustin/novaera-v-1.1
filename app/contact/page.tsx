@@ -5,7 +5,11 @@ import { useSearchParams } from "next/navigation";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { useSiteContent } from "@/components/SiteContentContext";
-import { useServiceCart, SelectedServiceItem } from "@/components/ServiceCartContext";
+import { useLanguage } from "@/components/LanguageContext";
+import {
+  useServiceCart,
+  SelectedServiceItem,
+} from "@/components/ServiceCartContext";
 import { useCurrency } from "@/components/CurrencyContext";
 import { PACKAGES, A_LA_CARTE_SERVICES, formatPrice } from "@/lib/pricing-data";
 
@@ -28,6 +32,7 @@ const ALL_CATALOG_OPTIONS: SelectedServiceItem[] = [
 
 function ContactFormInner() {
   const { content } = useSiteContent();
+  const { locale, t } = useLanguage();
   const { items, addItem, removeItem, toggleItem, hasItem, clearCart } =
     useServiceCart();
   const { currency } = useCurrency();
@@ -50,7 +55,6 @@ function ContactFormInner() {
     source: "Referral",
   });
 
-  // Pre-populate service cart from ?scope=... or ?package=... URL params
   useEffect(() => {
     const scopeParam = searchParams.get("scope");
     const pkgParam = searchParams.get("package");
@@ -99,13 +103,14 @@ function ContactFormInner() {
     );
 
     if (customEnabled && customServiceText.trim()) {
-      selectedNames.push(`Lainnya (Custom): ${customServiceText.trim()}`);
+      const prefix = locale === "id" ? "Lainnya (Kustom)" : "Other (Custom)";
+      selectedNames.push(`${prefix}: ${customServiceText.trim()}`);
     }
 
     const finalServices =
       selectedNames.length > 0
         ? selectedNames
-        : ["General Consultation / Unspecified"];
+        : [locale === "id" ? "Konsultasi Umum" : "General Consultation"];
 
     const scopeAttachment = [
       "=== ATTACHED SERVICE SCOPE ===",
@@ -113,6 +118,7 @@ function ContactFormInner() {
       totalEstimateIDR > 0
         ? `Estimated Starting Scope: ${formatPrice(totalEstimateIDR, currency)}`
         : "",
+      `Language: ${locale.toUpperCase()}`,
       "==============================",
       "",
       form.message,
@@ -150,6 +156,8 @@ function ContactFormInner() {
     }
   };
 
+  const totalCount = items.length + (customEnabled ? 1 : 0);
+
   return (
     <main className="grow">
       <section
@@ -157,15 +165,15 @@ function ContactFormInner() {
         style={{ borderBottom: "1px solid var(--nv-line)" }}
       >
         <div className="nv-wrap grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
-          {/* Left Column: Pitch + Direct Email */}
+          {/* Left Column */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <div className="nv-eyebrow mb-4">Start a project</div>
+              <div className="nv-eyebrow mb-4">{t.contact.eyebrow}</div>
               <h1
                 className="nv-hero-closing m-0"
                 style={{ color: "var(--nv-ink)" }}
               >
-                Let&apos;s build what comes next.
+                {t.contact.headline}
               </h1>
             </div>
 
@@ -173,7 +181,7 @@ function ContactFormInner() {
               className="text-[16px] leading-relaxed m-0"
               style={{ color: "var(--nv-muted)" }}
             >
-              {content.contact.founderNote}
+              {t.contact.founderNote}
             </p>
 
             <div
@@ -183,7 +191,7 @@ function ContactFormInner() {
                 backgroundColor: "var(--nv-surface)",
               }}
             >
-              <div className="nv-eyebrow">Direct email</div>
+              <div className="nv-eyebrow">{t.contact.directEmail}</div>
               <div className="flex items-center justify-between gap-4">
                 <a
                   href={`mailto:${content.contact.email}`}
@@ -204,7 +212,7 @@ function ContactFormInner() {
                     border: "1px solid var(--nv-line)",
                   }}
                 >
-                  {copied ? "Copied" : "Copy"}
+                  {copied ? t.contact.copied : t.contact.copy}
                 </button>
               </div>
               <div
@@ -214,12 +222,12 @@ function ContactFormInner() {
                   borderTop: "1px solid var(--nv-line)",
                 }}
               >
-                {content.contact.locations} · Replies within 1 business day
+                {t.contact.replyNote}
               </div>
             </div>
           </div>
 
-          {/* Right Column: Scope Cart Badges + Project Brief Form */}
+          {/* Right Column */}
           <div className="lg:col-span-7">
             {submitted ? (
               <div
@@ -229,20 +237,15 @@ function ContactFormInner() {
                   backgroundColor: "var(--nv-surface)",
                 }}
               >
-                <div className="nv-eyebrow">Brief &amp; Scope Received</div>
+                <div className="nv-eyebrow">{t.contact.successEyebrow}</div>
                 <h2 className="nv-h2 m-0" style={{ color: "var(--nv-ink)" }}>
-                  Thank you, {form.name}.
+                  {t.contact.successTitle(form.name)}
                 </h2>
                 <p
                   className="m-0 text-[16px]"
                   style={{ color: "var(--nv-muted)" }}
                 >
-                  Your brief and selected service scope have been attached and
-                  sent to our team. We will respond to{" "}
-                  <strong style={{ color: "var(--nv-ink)" }}>
-                    {form.email}
-                  </strong>{" "}
-                  within one business day.
+                  {t.contact.successBody(form.email)}
                 </p>
 
                 <div
@@ -252,7 +255,7 @@ function ContactFormInner() {
                     border: "1px solid var(--nv-line)",
                   }}
                 >
-                  <div className="nv-eyebrow">Attached Services Sent to Admin</div>
+                  <div className="nv-eyebrow">{t.contact.attachedListTitle}</div>
                   <ul className="list-none p-0 m-0 space-y-1.5 text-[14px]">
                     {submittedServices.map((s) => (
                       <li key={s} style={{ color: "var(--nv-ink)" }}>
@@ -271,7 +274,7 @@ function ContactFormInner() {
                   padding: "clamp(24px, 3vw, 44px)",
                 }}
               >
-                {/* SELECTED SERVICE SCOPE CART & BADGES */}
+                {/* SELECTED SERVICE SCOPE CART & BADGES (100% pure EN or pure ID) */}
                 <div
                   className="p-5 space-y-4"
                   style={{
@@ -282,13 +285,13 @@ function ContactFormInner() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="nv-eyebrow">
-                        Selected Service Scope ({items.length + (customEnabled ? 1 : 0)})
+                        {t.contact.scopeTitle} ({totalCount})
                       </div>
                       <div
                         className="text-[13px] mt-0.5"
                         style={{ color: "var(--nv-muted)" }}
                       >
-                        Layanan yang dipilih akan otomatis terlampir ke brief admin.
+                        {t.contact.scopeHint}
                       </div>
                     </div>
 
@@ -302,7 +305,7 @@ function ContactFormInner() {
                         color: "var(--nv-ink)",
                       }}
                     >
-                      {showPicker ? "Close List ×" : "+ Add Service"}
+                      {showPicker ? t.contact.closeList : t.contact.addService}
                     </button>
                   </div>
 
@@ -334,7 +337,6 @@ function ContactFormInner() {
                       </span>
                     ))}
 
-                    {/* Explicit "Lainnya (Custom)" Toggle Badge */}
                     <button
                       type="button"
                       onClick={() => setCustomEnabled((v) => !v)}
@@ -347,11 +349,14 @@ function ContactFormInner() {
                         border: "1px solid var(--nv-line)",
                       }}
                     >
-                      <span>{customEnabled ? "✓ Lainnya (Custom)" : "+ Lainnya (Custom)"}</span>
+                      <span>
+                        {customEnabled
+                          ? t.contact.otherCustomActive
+                          : t.contact.otherCustom}
+                      </span>
                     </button>
                   </div>
 
-                  {/* Custom Scope Input when "Lainnya" is selected */}
                   {customEnabled && (
                     <div>
                       <input
@@ -359,7 +364,7 @@ function ContactFormInner() {
                         required
                         value={customServiceText}
                         onChange={(e) => setCustomServiceText(e.target.value)}
-                        placeholder="Tuliskan kebutuhan layanan custom Anda (mis. Rebranding + 3D Web + POS Integration)..."
+                        placeholder={t.contact.otherPlaceholder}
                         className="w-full h-[44px] px-3.5 text-[14px] outline-none"
                         style={{
                           backgroundColor: "var(--nv-paper)",
@@ -370,7 +375,6 @@ function ContactFormInner() {
                     </div>
                   )}
 
-                  {/* Quick Service Catalog Picker */}
                   {showPicker && (
                     <div
                       className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 max-h-[240px] overflow-y-auto"
@@ -419,7 +423,7 @@ function ContactFormInner() {
                         color: "var(--nv-muted)",
                       }}
                     >
-                      <span>Estimated Starting Scope</span>
+                      <span>{t.contact.estimatedScope}</span>
                       <strong style={{ color: "var(--nv-ink)" }}>
                         {formatPrice(totalEstimateIDR, currency)}
                       </strong>
@@ -430,7 +434,9 @@ function ContactFormInner() {
                 {/* Client Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="nv-eyebrow block mb-2">Name *</label>
+                    <label className="nv-eyebrow block mb-2">
+                      {t.contact.nameLabel}
+                    </label>
                     <input
                       type="text"
                       required
@@ -438,7 +444,7 @@ function ContactFormInner() {
                       onChange={(e) =>
                         setForm({ ...form, name: e.target.value })
                       }
-                      placeholder="Your full name"
+                      placeholder={t.contact.namePlaceholder}
                       className="w-full h-[48px] px-4 text-[15px] bg-transparent outline-none focus:border-[var(--nv-accent)]"
                       style={{
                         border: "1px solid var(--nv-line)",
@@ -448,7 +454,9 @@ function ContactFormInner() {
                   </div>
 
                   <div>
-                    <label className="nv-eyebrow block mb-2">Email *</label>
+                    <label className="nv-eyebrow block mb-2">
+                      {t.contact.emailLabel}
+                    </label>
                     <input
                       type="email"
                       required
@@ -456,7 +464,7 @@ function ContactFormInner() {
                       onChange={(e) =>
                         setForm({ ...form, email: e.target.value })
                       }
-                      placeholder="you@company.com"
+                      placeholder={t.contact.emailPlaceholder}
                       className="w-full h-[48px] px-4 text-[15px] bg-transparent outline-none focus:border-[var(--nv-accent)]"
                       style={{
                         border: "1px solid var(--nv-line)",
@@ -469,7 +477,7 @@ function ContactFormInner() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="nv-eyebrow block mb-2">
-                      Company / Brand
+                      {t.contact.companyLabel}
                     </label>
                     <input
                       type="text"
@@ -477,7 +485,7 @@ function ContactFormInner() {
                       onChange={(e) =>
                         setForm({ ...form, company: e.target.value })
                       }
-                      placeholder="Brand name or URL"
+                      placeholder={t.contact.companyPlaceholder}
                       className="w-full h-[48px] px-4 text-[15px] bg-transparent outline-none focus:border-[var(--nv-accent)]"
                       style={{
                         border: "1px solid var(--nv-line)",
@@ -488,7 +496,7 @@ function ContactFormInner() {
 
                   <div>
                     <label className="nv-eyebrow block mb-2">
-                      WhatsApp / Phone
+                      {t.contact.phoneLabel}
                     </label>
                     <input
                       type="tel"
@@ -496,7 +504,7 @@ function ContactFormInner() {
                       onChange={(e) =>
                         setForm({ ...form, phone: e.target.value })
                       }
-                      placeholder="+62 / +65 ..."
+                      placeholder={t.contact.phonePlaceholder}
                       className="w-full h-[48px] px-4 text-[15px] bg-transparent outline-none focus:border-[var(--nv-accent)]"
                       style={{
                         border: "1px solid var(--nv-line)",
@@ -508,7 +516,7 @@ function ContactFormInner() {
 
                 <div>
                   <label className="nv-eyebrow block mb-2">
-                    Project information *
+                    {t.contact.projectInfoLabel}
                   </label>
                   <textarea
                     required
@@ -517,7 +525,7 @@ function ContactFormInner() {
                     onChange={(e) =>
                       setForm({ ...form, message: e.target.value })
                     }
-                    placeholder="Tell us about your goals, timeline, and target launch..."
+                    placeholder={t.contact.projectInfoPlaceholder}
                     className="w-full p-4 text-[15px] bg-transparent outline-none focus:border-[var(--nv-accent)] resize-y"
                     style={{
                       border: "1px solid var(--nv-line)",
@@ -532,10 +540,10 @@ function ContactFormInner() {
                   className="w-full h-[56px] text-[15px] font-medium border-0 cursor-pointer transition-colors text-[#F4F2EE] bg-[var(--nv-accent)] hover:bg-[var(--nv-accent-hover)]"
                 >
                   {submitting
-                    ? "Sending brief & scope..."
-                    : `Send Project Brief${
-                        items.length > 0 ? ` (${items.length} Services Attached)` : ""
-                      } →`}
+                    ? t.contact.submitting
+                    : totalCount > 0
+                    ? t.contact.submitWithCount(totalCount)
+                    : t.contact.submitIdle}
                 </button>
               </form>
             )}

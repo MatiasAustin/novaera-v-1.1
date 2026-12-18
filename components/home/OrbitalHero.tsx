@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSiteContent } from "@/components/SiteContentContext";
 import { useTheme } from "@/components/ThemeContext";
+import { useLanguage } from "@/components/LanguageContext";
 
 /**
  * Futuristic Cosmic-Obsidian Sticky Orbital Hero:
@@ -16,6 +17,7 @@ import { useTheme } from "@/components/ThemeContext";
 export const OrbitalHero: React.FC = () => {
   const { content } = useSiteContent();
   const { theme } = useTheme();
+  const { t } = useLanguage();
 
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -242,7 +244,7 @@ export const OrbitalHero: React.FC = () => {
     };
   }, [theme]);
 
-  const headlineWords = content.hero.headline.split(" ");
+  const headlineWords = t.hero.headline.split(" ");
   const manifestoWord =
     content.hero.manifestoWords[cycleIdx % content.hero.manifestoWords.length];
   const activeProject =
@@ -288,18 +290,15 @@ export const OrbitalHero: React.FC = () => {
           }}
           className="relative w-full h-full overflow-hidden flex flex-col justify-between"
         >
-          {/* Futuristic Cosmic Orbital + Crosshair + Spotlight + Game of Life Canvas */}
           <canvas
             ref={canvasRef}
             className="absolute inset-0 w-full h-full pointer-events-none z-10"
           />
 
-          {/* Top Corners Live Telemetry (anchored strictly at top so center H1 never collides) */}
           <div
             style={{ opacity: cornerOpacity }}
             className="relative z-20 flex items-start justify-between px-6 sm:px-10 pt-6 sm:pt-8 pointer-events-none"
           >
-            {/* Top-Left: Live Cycling Case Study Preview */}
             {activeProject && (
               <Link
                 href={`/portfolio/${activeProject.slug}`}
@@ -316,7 +315,9 @@ export const OrbitalHero: React.FC = () => {
                   />
                 </div>
                 <div className="text-[12px] leading-snug">
-                  <div className="nv-eyebrow text-[10px]">Featured Work</div>
+                  <div className="nv-eyebrow text-[10px]">
+                    {t.hero.featuredWork}
+                  </div>
                   <div
                     className="font-medium"
                     style={{ color: "var(--nv-ink)" }}
@@ -330,13 +331,12 @@ export const OrbitalHero: React.FC = () => {
               </Link>
             )}
 
-            {/* Top-Right: Cycling Pixel-Matrix Brand Pillar */}
             <Link
               href="/world"
               className="pointer-events-auto text-right no-underline group ml-auto"
             >
               <div className="nv-eyebrow text-[10px] group-hover:text-[var(--nv-crimson)] transition-colors">
-                Orbital Discipline · 3D Studio ↗
+                {t.hero.orbitalDiscipline}
               </div>
               <div
                 className="font-mono text-[clamp(16px,1.8vw,26px)] tracking-[0.22em] font-medium mt-0.5"
@@ -347,7 +347,6 @@ export const OrbitalHero: React.FC = () => {
             </Link>
           </div>
 
-          {/* Phase 1: Centerpiece Headline + CTAs (splits horizontally with blur on scroll) */}
           <div className="absolute inset-0 z-20 pointer-events-none flex flex-col items-center justify-center px-6 sm:px-12 text-center">
             <div
               style={{
@@ -381,8 +380,7 @@ export const OrbitalHero: React.FC = () => {
                 className="m-0 text-[16px] sm:text-[19px] max-w-[640px]"
                 style={{ color: "var(--nv-muted)" }}
               >
-                Creative, digital &amp; performance growth systems for ambitious
-                brands across Singapore and Indonesia.
+                {t.hero.subheadline}
               </p>
 
               <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-3.5 pt-2">
@@ -391,7 +389,7 @@ export const OrbitalHero: React.FC = () => {
                   id="hero-primary-cta"
                   className="inline-flex items-center gap-2.5 px-7 h-[52px] text-[15px] font-medium no-underline transition-colors text-[#F4F2EE] bg-[var(--nv-accent)] hover:bg-[var(--nv-accent-hover)]"
                 >
-                  <span>Start a Project</span>
+                  <span>{t.hero.primaryCta}</span>
                   <span>→</span>
                 </Link>
 
@@ -406,14 +404,13 @@ export const OrbitalHero: React.FC = () => {
                       "color-mix(in srgb, var(--nv-paper) 75%, transparent)",
                   }}
                 >
-                  <span>Explore 3D Planet</span>
+                  <span>{t.hero.secondaryCta}</span>
                   <span style={{ color: "var(--nv-crimson)" }}>↗</span>
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Phase 2: Closing Manifesto rises sharply as H1 splits away */}
           <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center px-6 sm:px-14">
             <p
               className="nv-hero-closing text-center max-w-[960px] m-0 will-change-transform"
@@ -424,11 +421,10 @@ export const OrbitalHero: React.FC = () => {
                 filter: `blur(${(1 - scrollState.rise) * 8}px)`,
               }}
             >
-              {content.hero.closingHeadline}
+              {t.hero.closingHeadline}
             </p>
           </div>
 
-          {/* Bottom 4-Column Architectural Proof Strip */}
           <div
             style={{
               opacity: cornerOpacity,
@@ -439,13 +435,13 @@ export const OrbitalHero: React.FC = () => {
             className="relative z-20 w-full"
           >
             <div className="nv-wrap grid grid-cols-2 lg:grid-cols-4">
-              {content.hero.metrics.map((m, idx) => (
+              {t.hero.metrics.map((m, idx) => (
                 <div
                   key={m.label}
                   className="py-4 pr-4 lg:px-5 first:lg:pl-0 flex items-baseline gap-3"
                   style={{
                     borderRight:
-                      idx < content.hero.metrics.length - 1
+                      idx < t.hero.metrics.length - 1
                         ? "1px solid var(--nv-line)"
                         : "none",
                   }}

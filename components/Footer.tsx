@@ -4,9 +4,11 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { NovaeraLogo } from "./NovaeraLogo";
 import { useSiteContent } from "./SiteContentContext";
+import { useLanguage } from "./LanguageContext";
 
 export const Footer: React.FC = () => {
   const { content } = useSiteContent();
+  const { locale, setLocale, t } = useLanguage();
   const [sitemapOpen, setSitemapOpen] = useState(false);
 
   return (
@@ -178,7 +180,7 @@ export const Footer: React.FC = () => {
             <NovaeraLogo size={18} />
           </Link>
           <span>
-            {content.brandName} ©{new Date().getFullYear()}. All rights reserved.
+            {content.brandName} ©{new Date().getFullYear()}. {t.footer.rights}
           </span>
         </div>
 
@@ -188,22 +190,47 @@ export const Footer: React.FC = () => {
             className="no-underline hover:text-[var(--nv-ink)] transition-colors"
             style={{ color: "var(--nv-muted)" }}
           >
-            Privacy policy
+            {t.footer.privacy}
           </Link>
           <Link
             href="/legal/terms"
             className="no-underline hover:text-[var(--nv-ink)] transition-colors"
             style={{ color: "var(--nv-muted)" }}
           >
-            Terms
+            {t.footer.terms}
           </Link>
           <Link
             href="/contact"
             className="no-underline hover:text-[var(--nv-ink)] transition-colors"
             style={{ color: "var(--nv-muted)" }}
           >
-            Contact
+            {t.footer.contact}
           </Link>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[12px]">
+            <button
+              type="button"
+              onClick={() => setLocale("en")}
+              className="bg-transparent border-0 p-0 cursor-pointer"
+              style={{
+                color: locale === "en" ? "var(--nv-ink)" : "var(--nv-muted)",
+                fontWeight: locale === "en" ? 600 : 400,
+              }}
+            >
+              EN
+            </button>
+            <span>/</span>
+            <button
+              type="button"
+              onClick={() => setLocale("id")}
+              className="bg-transparent border-0 p-0 cursor-pointer"
+              style={{
+                color: locale === "id" ? "var(--nv-ink)" : "var(--nv-muted)",
+                fontWeight: locale === "id" ? 600 : 400,
+              }}
+            >
+              ID
+            </button>
+          </span>
           <button
             type="button"
             onClick={() => setSitemapOpen((v) => !v)}
@@ -211,7 +238,7 @@ export const Footer: React.FC = () => {
             className="bg-transparent border-0 p-0 text-[13px] font-medium cursor-pointer transition-colors hover:text-[var(--nv-accent)]"
             style={{ color: "var(--nv-ink)" }}
           >
-            Sitemap {sitemapOpen ? "−" : "+"}
+            {t.footer.sitemap} {sitemapOpen ? "−" : "+"}
           </button>
         </div>
       </div>

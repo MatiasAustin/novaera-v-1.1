@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useSiteContent } from "@/components/SiteContentContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { PortfolioProject } from "@/lib/site-content";
 import { BrandUniverseCanvas } from "./BrandUniverseCanvas";
 
@@ -134,6 +135,7 @@ const WorkCard: React.FC<{ project: PortfolioProject }> = ({ project }) => {
 
 export const SelectedWorkGrid: React.FC = () => {
   const { content } = useSiteContent();
+  const { t } = useLanguage();
   const featured = content.projects.filter((p) => p.featured).slice(0, 6);
 
   return (
@@ -148,16 +150,15 @@ export const SelectedWorkGrid: React.FC = () => {
       <div className="nv-wrap">
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="nv-eyebrow mb-3">Portfolio &amp; Case Studies</div>
+            <div className="nv-eyebrow mb-3">{t.work.eyebrow}</div>
             <h2 className="nv-h2 m-0" style={{ color: "var(--nv-ink)" }}>
-              Selected work
+              {t.work.headline}
             </h2>
             <p
               className="m-0 mt-3 text-[16px] max-w-[560px]"
               style={{ color: "var(--nv-muted)" }}
             >
-              Each brand keeps its own distinct visual identity while running on
-              NOVAERA&apos;s unified digital and performance architecture.
+              {t.work.subtitle}
             </p>
           </div>
 
@@ -166,7 +167,7 @@ export const SelectedWorkGrid: React.FC = () => {
             className="text-[14px] no-underline transition-colors hover:text-[var(--nv-violet)]"
             style={{ color: "var(--nv-ink)" }}
           >
-            Explore all case studies →
+            {t.work.allCaseStudies}
           </Link>
         </div>
 
@@ -192,7 +193,7 @@ export const SelectedWorkGrid: React.FC = () => {
             color: "var(--nv-ink)",
           }}
         >
-          <span>View full portfolio archive (50+ visual exhibits)</span>
+          <span>{t.work.viewArchive}</span>
           <span className="transition-transform duration-200 group-hover:translate-x-1.5">
             →
           </span>

@@ -2,51 +2,11 @@
 
 import React from "react";
 import { useSiteContent } from "@/components/SiteContentContext";
-
-const ROADMAP = [
-  {
-    phase: "Month 01",
-    label: "Build",
-    title: "Foundation & Architecture",
-    summary:
-      "Establish visual authority, tracking instrumentation, conversion storefront, and CRM pipelines.",
-    items: [
-      "Brand & conversion audit",
-      "Visual system & storefront build",
-      "Pixel, CAPI & analytics setup",
-      "CRM & WhatsApp automation rules",
-    ],
-  },
-  {
-    phase: "Month 02",
-    label: "Optimize",
-    title: "Creative & Funnel Testing",
-    summary:
-      "Identify winning hooks, creator angles, and audience cohorts backed by live conversion data.",
-    items: [
-      "Structured creative sprints",
-      "Creator seeding & whitelisting",
-      "Landing page & offer iteration",
-      "Baseline CAC & ROAS validation",
-    ],
-  },
-  {
-    phase: "Month 03",
-    label: "Scale",
-    title: "Compounding Expansion",
-    summary:
-      "Scale profitable acquisition channels while automated retention compounds customer lifetime value.",
-    items: [
-      "Budget scaling on winning cohorts",
-      "Regional market expansion (SG / ID)",
-      "Retention & VIP broadcast automation",
-      "Executive revenue attribution reporting",
-    ],
-  },
-];
+import { useLanguage } from "@/components/LanguageContext";
 
 export const RoadmapAndReviews: React.FC = () => {
   const { content } = useSiteContent();
+  const { t } = useLanguage();
 
   return (
     <>
@@ -60,9 +20,9 @@ export const RoadmapAndReviews: React.FC = () => {
       >
         <div className="nv-wrap">
           <div className="mb-12 max-w-[680px]">
-            <div className="nv-eyebrow mb-3">90-Day Operating Cadence</div>
+            <div className="nv-eyebrow mb-3">{t.roadmap.eyebrow}</div>
             <h2 className="nv-h2 m-0" style={{ color: "var(--nv-ink)" }}>
-              Growth requires data. Data requires rhythm.
+              {t.roadmap.headline}
             </h2>
           </div>
 
@@ -74,7 +34,7 @@ export const RoadmapAndReviews: React.FC = () => {
               backgroundColor: "var(--nv-paper)",
             }}
           >
-            {ROADMAP.map((step) => (
+            {t.roadmap.steps.map((step) => (
               <div
                 key={step.phase}
                 className="p-8 sm:p-10 flex flex-col justify-between gap-8"
@@ -140,9 +100,9 @@ export const RoadmapAndReviews: React.FC = () => {
       >
         <div className="nv-wrap">
           <div className="mb-12">
-            <div className="nv-eyebrow mb-3">Founder perspective</div>
+            <div className="nv-eyebrow mb-3">{t.roadmap.reviewsEyebrow}</div>
             <h2 className="nv-h2 m-0" style={{ color: "var(--nv-ink)" }}>
-              Trusted by growing brands
+              {t.roadmap.reviewsHeadline}
             </h2>
           </div>
 

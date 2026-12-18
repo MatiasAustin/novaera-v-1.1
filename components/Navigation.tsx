@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NovaeraLogo } from "./NovaeraLogo";
 import { useTheme } from "./ThemeContext";
+import { useLanguage } from "./LanguageContext";
 import { useSiteContent } from "./SiteContentContext";
 import { useServiceCart } from "./ServiceCartContext";
 
@@ -13,20 +14,12 @@ interface NavigationProps {
   transparent?: boolean;
 }
 
-const COMPANY_LINKS = [
-  { label: "About us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Case studies", href: "/case-studies" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Contact", href: "/contact" },
-];
-
 export const Navigation: React.FC<NavigationProps> = ({
   transparent = false,
 }) => {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const { locale, setLocale, t } = useLanguage();
   const { content } = useSiteContent();
   const { count: cartCount } = useServiceCart();
 
@@ -39,6 +32,15 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   const lastScrollY = useRef(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const COMPANY_LINKS = [
+    { label: t.nav.about, href: "/about" },
+    { label: t.nav.services, href: "/services" },
+    { label: t.nav.portfolio, href: "/portfolio" },
+    { label: t.nav.caseStudies, href: "/case-studies" },
+    { label: t.nav.pricing, href: "/pricing" },
+    { label: t.nav.contact, href: "/contact" },
+  ];
 
   const showAnnouncement =
     content.announcement.enabled && !announceDismissed && !scrolledPastHero;
@@ -94,14 +96,14 @@ export const Navigation: React.FC<NavigationProps> = ({
           className="fixed top-0 left-0 right-0 z-[75] min-h-[36px] flex items-center justify-center px-10 text-[13px] tracking-[-0.01em]"
         >
           <p className="m-0 text-center leading-snug py-2">
-            <span>{content.announcement.text}</span>
+            <span>{t.nav.announceText}</span>
             {" — "}
             <Link
               href={content.announcement.href}
               className="underline underline-offset-4 hover:opacity-80 transition-opacity font-medium"
               style={{ color: content.theme.announcementText }}
             >
-              {content.announcement.linkLabel} →
+              {t.nav.announceCta} →
             </Link>
           </p>
           <button
@@ -139,7 +141,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         }}
         className="fixed left-0 right-0 z-[70] h-[72px] flex items-stretch justify-between"
       >
-        {/* Zone 1: Brand Cell with 1px right hairline */}
+        {/* Zone 1: Brand Cell */}
         <Link
           href="/"
           className="flex items-center px-6 lg:px-8 shrink-0 no-underline"
@@ -157,20 +159,22 @@ export const Navigation: React.FC<NavigationProps> = ({
           className="hidden lg:flex items-stretch grow justify-center gap-10 px-6"
         >
           <Link
-            href="/work"
+            href="/portfolio"
             className="relative flex items-center text-[15px] tracking-[-0.01em] no-underline transition-colors"
             style={{
-              color: pathname?.startsWith("/work")
-                ? "var(--nv-ink)"
-                : "var(--nv-muted)",
+              color:
+                pathname?.startsWith("/portfolio") ||
+                pathname?.startsWith("/work")
+                  ? "var(--nv-ink)"
+                  : "var(--nv-muted)",
             }}
           >
             <span className="hover:text-[var(--nv-ink)] transition-colors relative pr-2.5">
-              Work
+              {t.nav.work}
               <span
                 aria-hidden="true"
                 className="absolute top-[2px] right-0 w-[5px] h-[5px]"
-                style={{ backgroundColor: "var(--nv-accent)" }}
+                style={{ backgroundColor: "var(--nv-violet)" }}
               />
             </span>
           </Link>
@@ -184,7 +188,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 : "var(--nv-muted)",
             }}
           >
-            Lab
+            {t.nav.lab}
           </Link>
 
           <Link
@@ -196,7 +200,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 : "var(--nv-muted)",
             }}
           >
-            3D World
+            {t.nav.world3d}
           </Link>
 
           {/* Company Dropdown */}
@@ -215,7 +219,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 color: companyOpen ? "var(--nv-ink)" : "var(--nv-muted)",
               }}
             >
-              <span>Company</span>
+              <span>{t.nav.company}</span>
               <svg
                 width="10"
                 height="6"
@@ -250,7 +254,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                     style={{
                       color:
                         pathname === item.href
-                          ? "var(--nv-accent)"
+                          ? "var(--nv-violet)"
                           : "var(--nv-ink)",
                       borderBottom:
                         idx < COMPANY_LINKS.length - 1
@@ -272,22 +276,51 @@ export const Navigation: React.FC<NavigationProps> = ({
           </div>
         </nav>
 
-        {/* Zone 3 & 4: Theme Switch + Sharp CTA Block (Desktop) */}
+        {/* Zone 3 & 4: EN/ID Toggle + Theme Switch + Sharp CTA Block (Desktop) */}
         <div className="hidden lg:flex items-stretch shrink-0">
+          {/* Language Switcher (EN | ID) */}
+          <div
+            className="flex items-stretch"
+            style={{ borderLeft: "1px solid var(--nv-line)" }}
+            role="group"
+            aria-label="Language"
+          >
+            {(["en", "id"] as const).map((lang) => {
+              const active = locale === lang;
+              return (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => setLocale(lang)}
+                  className="px-3.5 flex items-center justify-center text-[12px] font-mono uppercase tracking-[0.06em] border-0 cursor-pointer transition-colors"
+                  style={{
+                    backgroundColor: active
+                      ? "var(--nv-surface)"
+                      : "transparent",
+                    color: active ? "var(--nv-ink)" : "var(--nv-muted)",
+                    fontWeight: active ? 600 : 400,
+                  }}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Theme Toggle */}
           <button
             type="button"
             role="switch"
             aria-checked={theme === "dark"}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
             onClick={toggleTheme}
-            className="w-[72px] flex items-center justify-center bg-transparent border-0 cursor-pointer transition-colors hover:bg-[var(--nv-surface)]"
+            className="w-[64px] flex items-center justify-center bg-transparent border-0 cursor-pointer transition-colors hover:bg-[var(--nv-surface)]"
             style={{
               borderLeft: "1px solid var(--nv-line)",
               color: "var(--nv-ink)",
             }}
           >
             {theme === "light" ? (
-              /* Crisp pixel-art Sun icon */
               <svg
                 width="18"
                 height="18"
@@ -306,7 +339,6 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <rect x="5" y="5" width="6" height="6" />
               </svg>
             ) : (
-              /* Crisp pixel-art Crescent Moon icon */
               <svg
                 width="18"
                 height="18"
@@ -324,15 +356,16 @@ export const Navigation: React.FC<NavigationProps> = ({
             )}
           </button>
 
+          {/* CTA with live scope count badge */}
           <Link
             href="/contact"
             id="desktop-nav-cta"
-            className="flex items-center justify-center gap-2.5 px-8 text-[15px] font-medium tracking-[-0.01em] no-underline transition-colors duration-200 bg-[var(--nv-accent)] text-[#F4F2EE] hover:bg-[var(--nv-accent-hover)]"
+            className="flex items-center justify-center gap-2.5 px-7 text-[15px] font-medium tracking-[-0.01em] no-underline transition-colors duration-200 bg-[var(--nv-accent)] text-[#F4F2EE] hover:bg-[var(--nv-accent-hover)]"
             style={{
               borderLeft: "1px solid var(--nv-line)",
             }}
           >
-            <span>Start a project</span>
+            <span>{t.nav.startProject}</span>
             {cartCount > 0 && (
               <span
                 className="px-1.5 py-0.5 text-[11px] font-mono leading-none"
@@ -347,14 +380,26 @@ export const Navigation: React.FC<NavigationProps> = ({
           </Link>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Controls */}
         <div className="flex lg:hidden items-stretch">
+          <button
+            type="button"
+            onClick={() => setLocale(locale === "en" ? "id" : "en")}
+            className="px-4 flex items-center justify-center text-[12px] font-mono uppercase bg-transparent border-0 cursor-pointer"
+            style={{
+              borderLeft: "1px solid var(--nv-line)",
+              color: "var(--nv-ink)",
+            }}
+          >
+            {locale.toUpperCase()}
+          </button>
+
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="w-[72px] flex items-center justify-center bg-transparent border-0 cursor-pointer"
+            className="w-[68px] flex items-center justify-center bg-transparent border-0 cursor-pointer"
             style={{
               borderLeft: "1px solid var(--nv-line)",
               color: "var(--nv-ink)",
@@ -392,7 +437,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         </div>
       </header>
 
-      {/* Mobile Full-Width Architectural Drawer */}
+      {/* Mobile Full-Width Drawer */}
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
@@ -405,9 +450,9 @@ export const Navigation: React.FC<NavigationProps> = ({
         >
           <div className="flex flex-col">
             {[
-              { label: "Work", href: "/work" },
-              { label: "Lab", href: "/lab" },
-              { label: "3D World", href: "/world" },
+              { label: t.nav.work, href: "/portfolio" },
+              { label: t.nav.lab, href: "/lab" },
+              { label: t.nav.world3d, href: "/world" },
             ].map((item) => (
               <Link
                 key={item.href}
@@ -423,7 +468,6 @@ export const Navigation: React.FC<NavigationProps> = ({
               </Link>
             ))}
 
-            {/* Mobile Company Accordion */}
             <div style={{ borderBottom: "1px solid var(--nv-line)" }}>
               <button
                 type="button"
@@ -431,7 +475,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 className="w-full flex items-center justify-between px-6 h-[60px] text-[18px] nv-display bg-transparent border-0 cursor-pointer"
                 style={{ color: "var(--nv-ink)" }}
               >
-                <span>Company</span>
+                <span>{t.nav.company}</span>
                 <span style={{ color: "var(--nv-muted)" }}>
                   {mobileCompanyOpen ? "−" : "+"}
                 </span>
@@ -461,7 +505,6 @@ export const Navigation: React.FC<NavigationProps> = ({
               )}
             </div>
 
-            {/* Mobile Theme Row */}
             <button
               type="button"
               onClick={toggleTheme}
@@ -471,26 +514,28 @@ export const Navigation: React.FC<NavigationProps> = ({
                 borderBottom: "1px solid var(--nv-line)",
               }}
             >
-              <span>Appearance</span>
+              <span>{t.nav.appearance}</span>
               <span style={{ color: "var(--nv-ink)" }}>
-                {theme === "light" ? "Light mode" : "Dark mode"}
+                {theme === "light" ? t.nav.lightMode : t.nav.darkMode}
               </span>
             </button>
 
-            {/* Full-width Coral CTA */}
             <Link
               href="/contact"
-              className="flex items-center justify-between px-6 h-[64px] text-[16px] font-medium no-underline text-white"
+              className="flex items-center justify-between px-6 h-[64px] text-[16px] font-medium no-underline text-[#F4F2EE]"
               style={{ backgroundColor: "var(--nv-accent)" }}
             >
-              <span>Start a project</span>
+              <span>
+                {t.nav.startProject}
+                {cartCount > 0 ? ` (${cartCount})` : ""}
+              </span>
               <span>→</span>
             </Link>
           </div>
         </div>
       )}
 
-      {/* Top Spacer so content clears fixed navbar */}
+      {/* Spacer */}
       <div
         style={{
           height: showAnnouncement ? "108px" : "72px",

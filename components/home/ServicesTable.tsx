@@ -2,16 +2,16 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useSiteContent } from "@/components/SiteContentContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { ServiceRowItem } from "@/lib/site-content";
 
 /**
- * "What we do" 3-row architectural hairline table matching thebranx.com:
+ * "What we do" 4-row architectural hairline table:
  * - On desktop hover, hides native cursor and spawns a 156x156px floating <canvas>
- *   animating a bespoke generative pixel glyph per service in Novaera Coral.
+ *   animating a bespoke generative pixel glyph per service.
  */
 export const ServicesTable: React.FC = () => {
-  const { content } = useSiteContent();
+  const { t } = useLanguage();
   const [hovered, setHovered] = useState<ServiceRowItem["glyphType"] | null>(
     null
   );
@@ -113,10 +113,10 @@ export const ServicesTable: React.FC = () => {
       )}
 
       <div className="nv-wrap">
-        <div className="nv-eyebrow mb-8">What we do</div>
+        <div className="nv-eyebrow mb-8">{t.services.eyebrow}</div>
 
         <div style={{ borderTop: "1px solid var(--nv-line)" }}>
-          {content.services.map((srv) => (
+          {t.services.items.map((srv) => (
             <Link
               key={srv.id}
               href={srv.href}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCurrency } from "@/components/CurrencyContext";
 import { useServiceCart } from "@/components/ServiceCartContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { PACKAGES, formatPrice } from "@/lib/pricing-data";
 
 const ENTRY_SERVICES = [
@@ -61,6 +62,7 @@ const ENTRY_SERVICES = [
 export const NovaeraPricingFlow: React.FC = () => {
   const { currency, setCurrency } = useCurrency();
   const { toggleItem, addItem, hasItem } = useServiceCart();
+  const { t } = useLanguage();
   const router = useRouter();
 
   return (
@@ -77,16 +79,15 @@ export const NovaeraPricingFlow: React.FC = () => {
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <div className="nv-eyebrow mb-3">Modular entry scopes</div>
+              <div className="nv-eyebrow mb-3">{t.pricing.entryEyebrow}</div>
               <h2 className="nv-h2 m-0" style={{ color: "var(--nv-ink)" }}>
-                Start with what you need.
+                {t.pricing.entryHeadline}
               </h2>
               <p
                 className="m-0 mt-3 text-[16px] max-w-[580px]"
                 style={{ color: "var(--nv-muted)" }}
               >
-                Select one or more services to attach directly to your project
-                brief — or pick a custom scope on the booking page.
+                {t.pricing.entrySubtitle}
               </p>
             </div>
 
