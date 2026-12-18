@@ -61,8 +61,9 @@ export default async function RootLayout({
   const initialContent = await readSiteContent();
 
   return (
-    <html lang="en" data-nv-theme="light" suppressHydrationWarning>
+    <html lang="en" data-nv-theme="dark" suppressHydrationWarning>
       <head>
+        <meta name="theme-color" content="#1B1919" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -70,7 +71,7 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Marcellus&family=Mona+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Momo+Trust+Display&family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap"
           rel="stylesheet"
         />
       </head>

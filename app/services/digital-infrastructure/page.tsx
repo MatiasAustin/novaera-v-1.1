@@ -190,7 +190,7 @@ export default function DigitalInfrastructureService() {
                   key={service.id}
                   className={`bg-white border p-7 flex flex-col justify-between transition-all duration-300 relative group ${
                     isFeatured 
-                      ? "border-coral coral-glow shadow-md" 
+                      ? "border-coral  shadow-md" 
                       : "border-zinc-250 hover:border-coral hover:shadow-sm"
                   }`}
                 >

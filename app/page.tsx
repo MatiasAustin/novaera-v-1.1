@@ -3,11 +3,12 @@
 import React from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { QuadrantHero } from "@/components/home/QuadrantHero";
+import { OrbitalHero } from "@/components/home/OrbitalHero";
 import { ScrollStatement } from "@/components/home/ScrollStatement";
 import { ServicesTable } from "@/components/home/ServicesTable";
-import { JumpToGrid } from "@/components/home/JumpToGrid";
 import { SelectedWorkGrid } from "@/components/home/SelectedWorkGrid";
+import { NovaeraPricingFlow } from "@/components/home/NovaeraPricingFlow";
+import { RoadmapAndReviews } from "@/components/home/RoadmapAndReviews";
 import { CrosshairCta } from "@/components/home/CrosshairCta";
 
 export default function HomePage() {
@@ -19,22 +20,25 @@ export default function HomePage() {
       <Navigation />
 
       <main className="grow">
-        {/* 1. Interactive 4-Quadrant Crosshair Sticky Hero */}
-        <QuadrantHero />
+        {/* 1. Original NOVAERA Cosmic Orbital Horizon Hero */}
+        <OrbitalHero />
 
-        {/* 2. Scroll-Scrub Editorial Statement with Sector Cursor Links */}
+        {/* 2. Why Systems > Content Scroll-Scrub Statement */}
         <ScrollStatement />
 
-        {/* 3. Architectural "What we do" Services Table with Generative Canvas Peek */}
+        {/* 3. 4-Pillar Growth Framework with Generative Canvas Peek */}
         <ServicesTable />
 
-        {/* 4. Asymmetric "Jump to" 2x2 Pixel-Dissolve Grid */}
-        <JumpToGrid />
-
-        {/* 5. Seamless 1px-Bordered "Selected work" Grid with Interactive Brand Universes */}
+        {/* 4. Unified Portfolio & Case Studies Showcase (50+ Real Exhibits) */}
         <SelectedWorkGrid />
 
-        {/* 6. Full-Bleed Crosshair Final CTA */}
+        {/* 5. Modular Entry Services & Growth Retainers (IDR / SGD / USD) */}
+        <NovaeraPricingFlow />
+
+        {/* 6. 90-Day Operating Roadmap & Founder Reviews */}
+        <RoadmapAndReviews />
+
+        {/* 7. Full-Bleed Cosmic Orbital Final CTA */}
         <CrosshairCta />
       </main>
 

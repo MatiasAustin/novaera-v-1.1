@@ -358,7 +358,7 @@ export default function InfluencerMarketingService() {
                   key={pkg.name}
                   className={`bg-white border flex flex-col justify-between p-6 sm:p-7 transition-all duration-300 relative ${
                     pkg.featured 
-                      ? "border-coral coral-glow shadow-md" 
+                      ? "border-coral  shadow-md" 
                       : "border-zinc-200/85 hover:border-coral hover:shadow-sm"
                   }`}
                 >

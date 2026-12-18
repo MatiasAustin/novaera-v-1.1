@@ -11,21 +11,25 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
   setTheme: () => {},
 });
 
+/**
+ * Official NOVAERA Brand Guideline defaults to Cosmic Obsidian (dark) canvas (#1B1919),
+ * with Pure White / Orbital Ivory light mode available via toggle.
+ */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("light");
+  const [theme, setThemeState] = useState<ThemeMode>("dark");
 
   useEffect(() => {
     const stored = window.localStorage.getItem("nv-theme") as ThemeMode | null;
-    if (stored === "dark" || stored === "light") {
+    if (stored === "light" || stored === "dark") {
       setThemeState(stored);
       document.documentElement.setAttribute("data-nv-theme", stored);
     } else {
-      document.documentElement.setAttribute("data-nv-theme", "light");
+      document.documentElement.setAttribute("data-nv-theme", "dark");
     }
   }, []);
 
@@ -36,7 +40,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (

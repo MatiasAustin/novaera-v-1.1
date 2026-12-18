@@ -409,6 +409,7 @@ async function executeTool(
           location: String(args.location || existing?.location || "Singapore"),
           year: String(args.year || existing?.year || "2026"),
           result: String(args.result || existing?.result || ""),
+          metrics: existing?.metrics || [],
           services: Array.isArray(args.services)
             ? args.services.map(String)
             : existing?.services || ["Brand Identity", "Web Platform"],

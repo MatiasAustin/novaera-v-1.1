@@ -1,51 +1,68 @@
 @import "tailwindcss";
 
+/*
+ * Official NOVAERA Cosmic-Obsidian Color System (Figma 02 — Color)
+ * Usage Ratio: 65% Obsidian (#1B1919) · 20% Orbital Ivory (#F4F2EE) · 15% Cosmic Indigo (#3930B8)
+ * Secondary Accents: Nebula Violet (#6B60CC) · Orbit Crimson (#CC5F61)
+ * Typography (Figma 03 — Typography): Momo Trust Display (Headings) · Mona Sans (Body & Accents)
+ */
+
 :root,
-html[data-nv-theme="light"] {
-  --nv-paper: #ffffff;
-  --nv-ground: #f3f2f0;
-  --nv-surface: #f4f4f6;
-  --nv-surface-2: #e9e9ee;
-  --nv-surface-3: #dcdce2;
-  --nv-ink: #1b1919;
-  --nv-muted: #5c5b61;
-  --nv-line: #e1e2e6;
+html[data-nv-theme="dark"] {
+  --nv-obsidian: #1b1919;
+  --nv-ivory: #f4f2ee;
+  --nv-indigo: #3930b8;
+  --nv-violet: #6b60cc;
+  --nv-crimson: #cc5f61;
+
+  --nv-paper: #1b1919;
+  --nv-ground: #141313;
+  --nv-surface: #222021;
+  --nv-surface-2: #2a272a;
+  --nv-surface-3: #353237;
+  --nv-ink: #f4f2ee;
+  --nv-muted: #9e9b97;
+  --nv-line: #2e2c30;
+
   --nv-accent-light: #3930b8;
-  --nv-accent-dark: #6b60cc;
-  --nv-rose: #cc5f61;
-  --nv-accent: var(--nv-accent-light);
-  --nv-accent-ink: #ffffff;
+  --nv-accent-dark: #3930b8;
+  --nv-accent: var(--nv-accent-dark);
+  --nv-accent-hover: #6b60cc;
+  --nv-accent-ink: #f4f2ee;
+
   --nv-nav-height: 72px;
   --nv-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --nv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --nv-ease-cross: cubic-bezier(0.65, 0, 0.35, 1);
   --nv-pad: clamp(24px, 4vw, 64px);
-  --nv-sec-y: clamp(88px, 10vw, 168px);
+  --nv-sec-y: clamp(84px, 9vw, 152px);
 }
 
-html[data-nv-theme="dark"] {
-  --nv-paper: #111010;
-  --nv-ground: #1b1919;
-  --nv-surface: #1b1a1c;
-  --nv-surface-2: #242327;
-  --nv-surface-3: #302f35;
-  --nv-ink: #ffffff;
-  --nv-muted: #93929a;
-  --nv-line: #29282c;
-  --nv-accent: var(--nv-accent-dark);
+html[data-nv-theme="light"] {
+  --nv-paper: #ffffff;
+  --nv-ground: #f4f2ee;
+  --nv-surface: #f4f2ee;
+  --nv-surface-2: #eae7e1;
+  --nv-surface-3: #dedad2;
+  --nv-ink: #1b1919;
+  --nv-muted: #5c5957;
+  --nv-line: #e2dfd9;
+
+  --nv-accent: var(--nv-accent-light);
+  --nv-accent-hover: #6b60cc;
   --nv-accent-ink: #ffffff;
 }
 
 @theme {
-  --font-display: "Marcellus", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  --font-sans: "Mona Sans", "Helvetica Neue", Helvetica, system-ui, -apple-system, sans-serif;
+  --font-display: "Momo Trust Display", "Mona Sans", system-ui, sans-serif;
+  --font-sans: "Mona Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-coral: #cc5f61;
-  --color-coral-hover: #c36365;
+  --color-coral-hover: #6b60cc;
   --color-brand-black: #1b1919;
-  --color-brand-white: #ffffff;
-  --color-brand-bg-light: #f3f2f0;
-  --color-brand-border: #e1e2e6;
+  --color-brand-white: #f4f2ee;
+  --color-brand-bg-light: #1b1919;
+  --color-brand-border: #2e2c30;
 }
 
 * {
@@ -73,61 +90,61 @@ body {
 
 ::selection {
   background-color: var(--nv-accent);
-  color: #ffffff;
+  color: #f4f2ee;
 }
 
+/* Official Typography Rules: Momo Trust Display — never letterspaced tight */
 .nv-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.005em;
 }
 
 .nv-hero-h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(38px, 5.4vw, 112px);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-size: clamp(36px, 5vw, 96px);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
 }
 
 .nv-hero-closing {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(36px, 5.1vw, 104px);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-size: clamp(34px, 4.4vw, 80px);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
 }
 
 .nv-statement {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(28px, 3.6vw, 66px);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: clamp(26px, 3.2vw, 56px);
+  line-height: 1.18;
+  letter-spacing: 0.005em;
 }
 
 .nv-h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(32px, 3.3vw, 64px);
-  line-height: 1.06;
-  letter-spacing: -0.015em;
+  font-size: clamp(28px, 3vw, 56px);
+  line-height: 1.1;
+  letter-spacing: 0.005em;
 }
 
 .nv-service-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(26px, 2.7vw, 50px);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  font-size: clamp(22px, 2.3vw, 40px);
+  line-height: 1.12;
+  letter-spacing: 0.005em;
 }
 
 .nv-service-desc {
   font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: clamp(17px, 1.75vw, 30px);
-  line-height: 1.24;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.45;
 }
 
 .nv-eyebrow {
@@ -135,8 +152,8 @@ body {
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--nv-muted);
+  letter-spacing: 0.1em;
+  color: var(--nv-violet);
 }
 
 .nv-wrap {
@@ -146,6 +163,7 @@ body {
   padding-inline: var(--nv-pad);
 }
 
+/* Inline sector underline animation */
 .nv-inline-link {
   position: relative;
   display: inline-block;
@@ -159,17 +177,17 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0.06em;
-  height: 1px;
-  background-color: var(--nv-ink);
+  bottom: 0.04em;
+  height: 2px;
+  background-color: var(--nv-violet);
   transform-origin: center bottom;
   transition: transform 0.22s var(--nv-ease), background-color 0.22s var(--nv-ease);
 }
 
 .nv-inline-link:hover::after,
 .nv-inline-link:focus-visible::after {
-  transform: scaleY(2.2);
-  background-color: var(--nv-accent);
+  transform: scaleY(1.8);
+  background-color: var(--nv-crimson);
 }
 
 ::-webkit-scrollbar {
@@ -182,17 +200,17 @@ body {
   background: var(--nv-line);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--nv-accent);
+  background: var(--nv-violet);
 }
 
 @media (max-width: 720px) {
   :root,
-  html[data-nv-theme="light"],
-  html[data-nv-theme="dark"] {
+  html[data-nv-theme="dark"],
+  html[data-nv-theme="light"] {
     --nv-pad: 16px;
   }
   .nv-hero-h1 {
-    font-size: clamp(30px, 8.6vw, 52px);
+    font-size: clamp(28px, 8vw, 48px);
   }
   .nv-inline-link {
     cursor: pointer;
